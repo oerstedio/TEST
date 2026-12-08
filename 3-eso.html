@@ -377,16 +377,17 @@
       subject: "Física i Química",
       emoji: "⚗️",
       title: "Taula Periòdica · 68 Elements",
-      desc: "Pràctica interactiva en valencià combinant símbol → nom i nom → símbol amb escriptura manual i correcció obligatòria.",
-      wordsLabel: "68 elements",
+      desc: "Pràctica intensiva en valencià: 4× símbol → nom i 4× nom → símbol per element en cada bloc, amb correcció obligatòria.",
+      wordsLabel: "68 elements (4×2)",
       stagesLabel: "10 etapes",
       totalStages: 10,
+      repsPerElement: 8, // 4 sym->name + 4 name->sym
       stageSizes: {
         e1: 6, e2: 6, e3: 7, e4: 11, e5: 30,
         e6: 7, e7: 7, e8: 12, e9: 12, e10: 68
       },
       file: "taula-periodica-valencia.html",
-      storageKey: "eso3_taula_periodica_val_v1"
+      storageKey: "eso3_taula_periodica_val_v2"
     }
   ];
 
@@ -402,14 +403,22 @@
         const data = JSON.parse(raw);
         if (data && typeof data === "object") {
           xp = Number(data.xp) || 0;
-          if (data.mastered && typeof data.mastered === "object") {
-            Object.keys(data.mastered).forEach((stageId) => {
-              const arr = data.mastered[stageId];
-              if (!Array.isArray(arr)) return;
-              const targetSize = (app.stageSizes && app.stageSizes[stageId])
+          if (data.counts && typeof data.counts === "object") {
+            Object.keys(data.counts).forEach((stageId) => {
+              const stageMap = data.counts[stageId];
+              if (!stageMap || typeof stageMap !== "object") return;
+              const targetElements = (app.stageSizes && app.stageSizes[stageId])
                 ? app.stageSizes[stageId]
                 : (app.defaultStageSize || 10);
-              if (arr.length >= targetSize) {
+              const requiredHits = targetElements * (app.repsPerElement || 8);
+              let doneHits = 0;
+              Object.keys(stageMap).forEach((elIdx) => {
+                const entry = stageMap[elIdx];
+                if (entry && typeof entry === "object") {
+                  doneHits += Math.min(4, Number(entry.sym2name) || 0) + Math.min(4, Number(entry.name2sym) || 0);
+                }
+              });
+              if (doneHits >= requiredHits) {
                 completedStages++;
               }
             });
