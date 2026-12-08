@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Taula Periòdica · 3r ESO (Valencià)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-dark: #991b1b;
+      --danger-light: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --locked: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span.subtitle {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      flex: 1;
+    }
+
+    .map-intro {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .map-intro h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .map-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .stage-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stage-card.unlocked {
+      border-color: #bfdbfe;
+    }
+
+    .stage-card.completed {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+    }
+
+    .stage-card.locked {
+      background: #f8fafc;
+      border-color: var(--locked);
+      opacity: 0.82;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .stage-badge.boss {
+      background: var(--accent-light);
+      color: #b45309;
+    }
+
+    .stage-badge.final {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .stage-badge.locked-badge {
+      background: var(--locked);
+      color: var(--muted);
+    }
+
+    .stage-title {
+      margin: 8px 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .stage-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stage-card.completed .progress-fill {
+      background: var(--accent);
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .play-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .arena {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .arena-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .mode-pill {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .prompt-label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .prompt-display {
+      font-size: clamp(1.85rem, 4.5vw, 2.7rem);
+      font-weight: 900;
+      color: var(--text);
+      margin: 6px 0 16px;
+      line-height: 1.2;
+    }
+
+    .symbol-tile {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 128px;
+      padding: 14px 24px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border: 3px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.14);
+    }
+
+    .symbol-tile small {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .hint-box {
+      min-height: 28px;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.2rem;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pencil-zone {
+      max-width: 640px;
+      margin: 0 auto 14px;
+    }
+
+    .pencil-input {
+      width: 100%;
+      height: 84px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid var(--primary);
+      border-radius: 18px;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 10px 16px;
+      outline: none;
+    }
+
+    .pencil-input.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .pencil-input.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #7f1d1d;
+    }
+
+    .pencil-tip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .char-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px auto 16px;
+      max-width: 640px;
+    }
+
+    .char-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .char-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      padding: 13px 28px;
+      border-radius: 14px;
+      min-width: 180px;
+    }
+
+    .feedback-banner {
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .feedback-banner.ok {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-emoji {
+      font-size: 3.1rem;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      color: var(--primary-dark);
+    }
+
+    .modal-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Emergente grande de corrección obligatoria */
+    .error-modal-card {
+      max-width: 620px;
+      border: 4px solid var(--danger);
+      padding: 28px 24px;
+    }
+
+    .error-modal-card h3 {
+      color: var(--danger-dark);
+      font-size: 1.4rem;
+    }
+
+    .wrong-attempt-pill {
+      display: inline-block;
+      background: var(--danger-light);
+      color: var(--danger-dark);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .correct-word-box {
+      background: #fef3c7;
+      border: 3px solid var(--accent);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 10px 0 18px;
+    }
+
+    .correct-word-label {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .correct-word-big {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      color: #1e293b;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    .correct-pair-sub {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .correction-instruction {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px !important;
+    }
+
+    .correction-input {
+      width: 100%;
+      height: 76px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid var(--danger);
+      border-radius: 16px;
+      background: #fff5f5;
+      color: var(--text);
+      padding: 8px 14px;
+      outline: none;
+    }
+
+    .correction-input.ok {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .correction-msg {
+      min-height: 24px;
+      margin: 8px 0 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--danger-dark);
+    }
+
+    .correction-msg.ok {
+      color: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span style="font-size: 1.7rem;">⚗️</span>
+    <div>
+      <h1>Taula Periòdica · 3r ESO</h1>
+      <span class="subtitle">68 elements en valencià · Símbol ↔ Nom</span>
+    </div>
+  </div>
+  <div class="hud">
+    <a class="pill-btn" href="3-eso.html">🧭 3º ESO</a>
+    <div class="pill">⭐ <span id="hud-xp">0</span> XP</div>
+    <div class="pill">🔥 <span id="hud-streak">0</span></div>
+    <div class="pill">⏱️ <span id="hud-timer">10:00</span></div>
+    <button class="pill-btn" id="btn-reset-timer" type="button">🔄 Reiniciar tiempo</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-map">
+    <div class="map-intro">
+      <div>
+        <h2>Mapa de la Taula Periòdica (10 Etapes)</h2>
+        <p>Completa cada bloc al <strong>100%</strong> per a desbloquejar el següent. Combina símbol → nom i nom → símbol.</p>
+      </div>
+      <div style="font-weight: 800; color: var(--primary-dark); font-size: 0.92rem;">
+        Etapes superades: <span id="total-completed">0</span> / 10
+      </div>
+    </div>
+
+    <div class="stages-grid" id="stages-grid"></div>
+  </section>
+
+  <section id="view-play" class="hidden">
+    <div class="play-topbar">
+      <button class="btn btn-ghost" id="btn-back-map" type="button">← Volver al mapa</button>
+      <div style="font-weight: 800; color: var(--primary-dark);" id="play-stage-title">Bloc 1</div>
+      <button class="btn btn-ghost" id="btn-reset-current-stage" type="button">🔄 Reiniciar este nivel</button>
+    </div>
+
+    <div class="arena">
+      <div class="arena-meta">
+        <span class="cat-tag" id="word-category">Metal alcalino</span>
+        <span class="mode-pill" id="mode-pill">Símbol → Nom</span>
+        <span>Dominados en este nivel: <strong id="stage-progress-text">0 / 6</strong></span>
+      </div>
+
+      <div class="progress-bar" style="margin-bottom: 20px;">
+        <div class="progress-fill" id="stage-progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <div class="prompt-label" id="prompt-label">Escribe el nombre en valenciano:</div>
+      <div class="prompt-display" id="prompt-display"></div>
+
+      <div class="hint-box" id="hint-display"></div>
+
+      <div class="pencil-zone">
+        <input
+          type="text"
+          id="answer-input"
+          class="pencil-input"
+          placeholder="Escribe aquí con tu lápiz o teclado..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          lang="ca"
+        />
+        <div class="pencil-tip" id="pencil-tip">✍️ Escribe con lápiz o teclado y pulsa Comprobar</div>
+      </div>
+
+      <div class="char-bar" id="main-char-bar"></div>
+
+      <div class="controls-row">
+        <button class="btn btn-ghost" id="btn-hint" type="button">💡 Pista (-5 XP)</button>
+        <button class="btn btn-check" id="btn-submit" type="button">Comprobar ✓</button>
+      </div>
+
+      <div class="feedback-banner" id="feedback-banner"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal general (fin de nivel / fin de tiempo) -->
+<div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-emoji" id="modal-emoji">🏆</div>
+    <h3 id="modal-title">¡Nivel completado!</h3>
+    <p id="modal-body">Has dominado el 100% de los elementos de este bloque.</p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button class="btn btn-primary" id="modal-primary-btn" type="button">Continuar</button>
+      <button class="btn btn-ghost hidden" id="modal-secondary-btn" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Emergente GRANDE de corrección obligatoria al fallar -->
+<div class="modal-backdrop hidden" id="error-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="error-modal-title">
+  <div class="modal-card error-modal-card">
+    <div class="modal-emoji">✍️</div>
+    <h3 id="error-modal-title">¡Ups! Fíjate bien en la respuesta correcta</h3>
+    <div class="wrong-attempt-pill">Has escrito: <span id="error-user-typed"></span></div>
+
+    <div class="correct-word-box">
+      <div class="correct-word-label" id="error-correct-label">Forma correcta</div>
+      <div class="correct-word-big" id="error-correct-word">Sodi</div>
+      <div class="correct-pair-sub" id="error-pair-sub">Na ↔ Sodi</div>
+    </div>
+
+    <p class="correction-instruction">Escríbela correctamente abajo para poder continuar el test:</p>
+
+    <input
+      type="text"
+      id="correction-input"
+      class="correction-input"
+      placeholder="Copia aquí la respuesta correcta..."
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      lang="ca"
+    />
+
+    <div class="char-bar" id="modal-char-bar" style="margin: 10px auto 6px;"></div>
+    <div class="correction-msg" id="correction-msg"></div>
+
+    <button class="btn btn-check" id="btn-check-correction" type="button" style="width: 100%;">
+      Comprobar corrección ✓
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const ELEMENTS = [{"name": "Alumini", "symbol": "Al", "group": "Otros metales (postransición)"}, {"name": "Antimoni", "symbol": "Sb", "group": "Metaloide"}, {"name": "Argó", "symbol": "Ar", "group": "Gas noble"}, {"name": "Arsènic", "symbol": "As", "group": "Metaloide"}, {"name": "Àstat", "symbol": "At", "group": "Halógeno (metaloide)"}, {"name": "Bari", "symbol": "Ba", "group": "Metal alcalinotérreo"}, {"name": "Beril·li", "symbol": "Be", "group": "Metal alcalinotérreo"}, {"name": "Bismut", "symbol": "Bi", "group": "Otros metales (postransición)"}, {"name": "Bor", "symbol": "B", "group": "Metaloide"}, {"name": "Brom", "symbol": "Br", "group": "Halógeno (no metal)"}, {"name": "Cadmi", "symbol": "Cd", "group": "Metal de transición"}, {"name": "Calci", "symbol": "Ca", "group": "Metal alcalinotérreo"}, {"name": "Carboni", "symbol": "C", "group": "No metal"}, {"name": "Cesi", "symbol": "Cs", "group": "Metal alcalino"}, {"name": "Clor", "symbol": "Cl", "group": "Halógeno (no metal)"}, {"name": "Cobalt", "symbol": "Co", "group": "Metal de transición"}, {"name": "Coure", "symbol": "Cu", "group": "Metal de transición"}, {"name": "Criptó", "symbol": "Kr", "group": "Gas noble"}, {"name": "Crom", "symbol": "Cr", "group": "Metal de transición"}, {"name": "Escandi", "symbol": "Sc", "group": "Metal de transición"}, {"name": "Estany", "symbol": "Sn", "group": "Otros metales (postransición)"}, {"name": "Estronci", "symbol": "Sr", "group": "Metal alcalinotérreo"}, {"name": "Ferro", "symbol": "Fe", "group": "Metal de transición"}, {"name": "Fluor", "symbol": "F", "group": "Halógeno (no metal)"}, {"name": "Fòsfor", "symbol": "P", "group": "No metal"}, {"name": "Franci", "symbol": "Fr", "group": "Metal alcalino"}, {"name": "Gal·li", "symbol": "Ga", "group": "Otros metales (postransición)"}, {"name": "Germani", "symbol": "Ge", "group": "Metaloide"}, {"name": "Heli", "symbol": "He", "group": "Gas noble"}, {"name": "Hidrogen", "symbol": "H", "group": "No metal"}, {"name": "Indi", "symbol": "In", "group": "Otros metales (postransición)"}, {"name": "Iode", "symbol": "I", "group": "Halógeno (no metal)"}, {"name": "Iridi", "symbol": "Ir", "group": "Metal de transición"}, {"name": "Itri", "symbol": "Y", "group": "Metal de transición"}, {"name": "Liti", "symbol": "Li", "group": "Metal alcalino"}, {"name": "Magnesi", "symbol": "Mg", "group": "Metal alcalinotérreo"}, {"name": "Manganés", "symbol": "Mn", "group": "Metal de transición"}, {"name": "Mercuri", "symbol": "Hg", "group": "Metal de transición"}, {"name": "Molibdé", "symbol": "Mo", "group": "Metal de transición"}, {"name": "Neó", "symbol": "Ne", "group": "Gas noble"}, {"name": "Niobi", "symbol": "Nb", "group": "Metal de transición"}, {"name": "Níquel", "symbol": "Ni", "group": "Metal de transición"}, {"name": "Nitrogen", "symbol": "N", "group": "No metal"}, {"name": "Or", "symbol": "Au", "group": "Metal de transición"}, {"name": "Oxigen", "symbol": "O", "group": "No metal"}, {"name": "Pal·ladi", "symbol": "Pd", "group": "Metal de transición"}, {"name": "Plata", "symbol": "Ag", "group": "Metal de transición"}, {"name": "Platí", "symbol": "Pt", "group": "Metal de transición"}, {"name": "Plom", "symbol": "Pb", "group": "Otros metales (postransición)"}, {"name": "Poloni", "symbol": "Po", "group": "Metaloide"}, {"name": "Potassi", "symbol": "K", "group": "Metal alcalino"}, {"name": "Radi", "symbol": "Ra", "group": "Metal alcalinotérreo"}, {"name": "Radó", "symbol": "Rn", "group": "Gas noble"}, {"name": "Rodi", "symbol": "Rh", "group": "Metal de transición"}, {"name": "Rubidi", "symbol": "Rb", "group": "Metal alcalino"}, {"name": "Ruteni", "symbol": "Ru", "group": "Metal de transición"}, {"name": "Seleni", "symbol": "Se", "group": "No metal"}, {"name": "Silici", "symbol": "Si", "group": "Metaloide"}, {"name": "Sodi", "symbol": "Na", "group": "Metal alcalino"}, {"name": "Sofre", "symbol": "S", "group": "No metal"}, {"name": "Tal·li", "symbol": "Tl", "group": "Otros metales (postransición)"}, {"name": "Tel·luri", "symbol": "Te", "group": "Metaloide"}, {"name": "Titani", "symbol": "Ti", "group": "Metal de transición"}, {"name": "Tungsté (o wolframi)", "symbol": "W", "group": "Metal de transición"}, {"name": "Vanadi", "symbol": "V", "group": "Metal de transición"}, {"name": "Xenó", "symbol": "Xe", "group": "Gas noble"}, {"name": "Zinc", "symbol": "Zn", "group": "Metal de transición"}, {"name": "Zirconi", "symbol": "Zr", "group": "Metal de transición"}];
+  const STAGES = [{"id": "e1", "type": "block", "title": "Bloc 1 · Metalls alcalins (6)", "desc": "Liti, Sodi, Potassi, Rubidi, Cesi i Franci", "indices": [13, 25, 34, 50, 54, 58]}, {"id": "e2", "type": "block", "title": "Bloc 2 · Alcalinoterris (6)", "desc": "Beril·li, Magnesi, Calci, Estronci, Bari i Radi", "indices": [5, 6, 11, 21, 35, 51]}, {"id": "e3", "type": "block", "title": "Bloc 3 · No metalls (7)", "desc": "Hidrogen, Carboni, Nitrogen, Oxigen, Fòsfor, Sofre i Seleni", "indices": [12, 24, 29, 42, 44, 56, 59]}, {"id": "e4", "type": "block", "title": "Bloc 4 · Halògens i Gasos nobles (11)", "desc": "Fluor, Clor, Brom, Iode, Àstat i els 6 gasos nobles", "indices": [4, 9, 14, 23, 31, 2, 17, 28, 39, 52, 65]}, {"id": "e5", "type": "boss", "title": "Repte Combinat 1 · Blocs 1–4 (30)", "desc": "Repàs mesclat de tots els blocs anteriors", "indices": [13, 25, 34, 50, 54, 58, 5, 6, 11, 21, 35, 51, 12, 24, 29, 42, 44, 56, 59, 4, 9, 14, 23, 31, 2, 17, 28, 39, 52, 65]}, {"id": "e6", "type": "block", "title": "Bloc 5 · Metal·loides (7)", "desc": "Bor, Silici, Germani, Arsènic, Antimoni, Tel·luri i Poloni", "indices": [1, 3, 8, 27, 49, 57, 61]}, {"id": "e7", "type": "block", "title": "Bloc 6 · Altres metalls (7)", "desc": "Alumini, Gal·li, Indi, Estany, Tal·li, Plom i Bismut", "indices": [0, 7, 20, 26, 30, 48, 60]}, {"id": "e8", "type": "block", "title": "Bloc 7 · Metalls de transició I (12)", "desc": "Primers 12 metalls de transició (Cadmi – Molibdé)", "indices": [10, 15, 16, 18, 19, 22, 32, 33, 36, 37, 38, 40]}, {"id": "e9", "type": "block", "title": "Bloc 8 · Metalls de transició II (12)", "desc": "Segons 12 metalls de transició (Niobi – Zirconi)", "indices": [41, 43, 45, 46, 47, 53, 55, 62, 63, 64, 66, 67]}, {"id": "e10", "type": "final", "title": "Gran Repte Final · Taula Completa (68)", "desc": "Els 68 elements mesclats: símbol ↔ nom en valencià", "indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67]}];
+
+  const SPECIAL_CHARS = ["à", "è", "é", "í", "ò", "ó", "ú", "ï", "ç", "l·l"];
+  const STORAGE_KEY = "eso3_taula_periodica_val_v1";
+  const SESSION_SECONDS = 600;
+
+  let memoryFallback = null;
+  let state = {
+    xp: 0,
+    streak: 0,
+    mastered: {},
+    remainingSeconds: SESSION_SECONDS
+  };
+
+  let currentStageId = null;
+  let queue = []; // array of { idx: number, dir: "sym2name" | "name2sym" }
+  let currentTask = null;
+  let hintLevel = 0;
+  let waitingNext = false;
+  let correctionModalOpen = false;
+  let modalOpenedAt = 0;
+  let timerInterval = null;
+  let timerPaused = false;
+
+  function loadState() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === "object") {
+          state.xp = Number(saved.xp) || 0;
+          state.streak = Number(saved.streak) || 0;
+          state.mastered = saved.mastered || {};
+          state.remainingSeconds = typeof saved.remainingSeconds === "number" ? saved.remainingSeconds : SESSION_SECONDS;
+        }
+      } else if (memoryFallback) {
+        state = memoryFallback;
+      }
+    } catch (e) {
+      if (memoryFallback) state = memoryFallback;
+    }
+
+    STAGES.forEach(s => {
+      if (!Array.isArray(state.mastered[s.id])) state.mastered[s.id] = [];
+    });
+  }
+
+  function saveState() {
+    memoryFallback = JSON.parse(JSON.stringify(state));
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    } catch (e) {}
+  }
+
+  function isStageComplete(stageIdx) {
+    const st = STAGES[stageIdx];
+    const done = state.mastered[st.id] || [];
+    return done.length >= st.indices.length;
+  }
+
+  function isStageUnlocked(stageIdx) {
+    if (stageIdx === 0) return true;
+    for (let i = 0; i < stageIdx; i++) {
+      if (!isStageComplete(i)) return false;
+    }
+    return true;
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function updateHUD() {
+    document.getElementById("hud-xp").textContent = state.xp;
+    document.getElementById("hud-streak").textContent = state.streak;
+    document.getElementById("hud-timer").textContent = formatTime(state.remainingSeconds);
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      if (timerPaused) return;
+      if (state.remainingSeconds > 0) {
+        state.remainingSeconds--;
+        updateHUD();
+        if (state.remainingSeconds % 5 === 0) saveState();
+        if (state.remainingSeconds === 0) {
+          timerPaused = true;
+          saveState();
+          showModal(
+            "⏰",
+            "¡Sesión de 10 minutos completada!",
+            "¡Buen repaso de la Tabla Periódica! Llevas " + state.xp + " XP acumulados.",
+            "Reiniciar tiempo (10:00)",
+            () => {
+              state.remainingSeconds = SESSION_SECONDS;
+              timerPaused = false;
+              saveState();
+              updateHUD();
+              closeModal();
+            },
+            "Ver mapa",
+            () => {
+              closeModal();
+              showMap();
+            }
+          );
+        }
+      }
+    }, 1000);
+  }
+
+  function buildCharBar(containerId, inputId) {
+    const bar = document.getElementById(containerId);
+    bar.innerHTML = "";
+    SPECIAL_CHARS.forEach(ch => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "char-btn";
+      btn.textContent = ch;
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const input = document.getElementById(inputId);
+        if (!input || input.disabled) return;
+        const start = typeof input.selectionStart === "number" ? input.selectionStart : input.value.length;
+        const end = typeof input.selectionEnd === "number" ? input.selectionEnd : input.value.length;
+        input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+        const pos = start + ch.length;
+        try {
+          input.focus();
+          input.setSelectionRange(pos, pos);
+        } catch (err) {}
+      });
+      bar.appendChild(btn);
+    });
+  }
+
+  function resetStageProgress(stageId) {
+    const st = STAGES.find(s => s.id === stageId);
+    if (!st) return;
+    if (!confirm('¿Reiniciar el progreso de "' + st.title + '" a 0%?')) return;
+    state.mastered[stageId] = [];
+    saveState();
+    if (currentStageId === stageId && !document.getElementById("view-play").classList.contains("hidden")) {
+      startStage(stageId);
+    } else {
+      renderMap();
+    }
+  }
+
+  function renderMap() {
+    const grid = document.getElementById("stages-grid");
+    grid.innerHTML = "";
+    let completedCount = 0;
+
+    STAGES.forEach((st, idx) => {
+      const unlocked = isStageUnlocked(idx);
+      const complete = isStageComplete(idx);
+      if (complete) completedCount++;
+
+      const doneCount = (state.mastered[st.id] || []).length;
+      const totalCount = st.indices.length;
+      const pct = Math.round((doneCount / totalCount) * 100);
+
+      const card = document.createElement("div");
+      card.className = "stage-card " + (complete ? "completed" : unlocked ? "unlocked" : "locked");
+
+      let badgeClass = "stage-badge";
+      let badgeText = "Bloc " + totalCount;
+      if (!unlocked) {
+        badgeClass += " locked-badge";
+        badgeText = "🔒 Bloquejat";
+      } else if (st.type === "boss") {
+        badgeClass += " boss";
+        badgeText = "⚡ Repte " + totalCount;
+      } else if (st.type === "final") {
+        badgeClass += " final";
+        badgeText = "👑 Gran Repte";
+      }
+
+      const prevTitle = idx > 0 ? STAGES[idx - 1].title : "";
+
+      card.innerHTML =
+        '<div>' +
+          '<div class="stage-top">' +
+            '<span class="' + badgeClass + '">' + badgeText + '</span>' +
+            '<span style="font-size: 1.15rem;">' + (complete ? "🏆" : unlocked ? "⚗️" : "🔒") + '</span>' +
+          '</div>' +
+          '<div class="stage-title">' + st.title + '</div>' +
+          '<p class="stage-desc">' + (unlocked ? st.desc : 'Completa al 100% "' + prevTitle + '" per a desbloquejar.') + '</p>' +
+        '</div>' +
+        '<div>' +
+          '<div class="progress-label">' +
+            '<span>Progreso</span>' +
+            '<span>' + doneCount + ' / ' + totalCount + ' (' + pct + '%)</span>' +
+          '</div>' +
+          '<div class="progress-bar">' +
+            '<div class="progress-fill" style="width: ' + pct + '%;"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="stage-actions">' +
+          '<button class="btn btn-primary" type="button" ' + (unlocked ? "" : "disabled") + ' data-play="' + st.id + '">' +
+            (complete ? "Practicar de nuevo" : doneCount > 0 ? "Continuar" : "Empezar") +
+          '</button>' +
+          '<button class="btn btn-ghost" type="button" ' + (doneCount > 0 ? "" : "disabled") + ' data-reset="' + st.id + '" title="Reiniciar progreso de este nivel">🔄</button>' +
+        '</div>';
+
+      grid.appendChild(card);
+    });
+
+    document.getElementById("total-completed").textContent = completedCount;
+
+    grid.querySelectorAll("[data-play]").forEach(btn => {
+      btn.addEventListener("click", () => startStage(btn.getAttribute("data-play")));
+    });
+
+    grid.querySelectorAll("[data-reset]").forEach(btn => {
+      btn.addEventListener("click", () => resetStageProgress(btn.getAttribute("data-reset")));
+    });
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function randomDir() {
+    return Math.random() < 0.5 ? "sym2name" : "name2sym";
+  }
+
+  function showMap() {
+    if (correctionModalOpen) return;
+    currentStageId = null;
+    document.getElementById("view-play").classList.add("hidden");
+    document.getElementById("view-map").classList.remove("hidden");
+    renderMap();
+  }
+
+  function startStage(stageId) {
+    const idx = STAGES.findIndex(s => s.id === stageId);
+    if (idx === -1 || !isStageUnlocked(idx)) return;
+
+    const st = STAGES[idx];
+    currentStageId = stageId;
+
+    const alreadyMastered = new Set(state.mastered[stageId] || []);
+    let pending = st.indices.filter(i => !alreadyMastered.has(i));
+    if (pending.length === 0) {
+      pending = st.indices.slice();
+    }
+
+    queue = shuffle(pending).map(elIdx => ({ idx: elIdx, dir: randomDir() }));
+    document.getElementById("play-stage-title").textContent = st.title;
+    document.getElementById("view-map").classList.add("hidden");
+    document.getElementById("view-play").classList.remove("hidden");
+
+    nextQuestion();
+  }
+
+  function updateStageProgressUI() {
+    const st = STAGES.find(s => s.id === currentStageId);
+    if (!st) return;
+    const total = st.indices.length;
+    const masteredCount = (state.mastered[st.id] || []).length;
+    const pct = Math.round((masteredCount / total) * 100);
+    document.getElementById("stage-progress-text").textContent = masteredCount + " / " + total;
+    document.getElementById("stage-progress-bar").style.width = pct + "%";
+  }
+
+  function nextQuestion() {
+    updateStageProgressUI();
+    const st = STAGES.find(s => s.id === currentStageId);
+
+    if (queue.length === 0) {
+      saveState();
+      const stageIdx = STAGES.findIndex(s => s.id === currentStageId);
+      const hasNext = stageIdx + 1 < STAGES.length;
+      showModal(
+        "🎉",
+        "¡" + st.title + " completado al 100%!",
+        hasNext
+          ? '¡Has desbloqueado "' + STAGES[stageIdx + 1].title + '"! Llevas ' + state.xp + " XP."
+          : "¡Enhorabuena! Has dominado los 68 elementos de la Tabla Periódica en valenciano al 100%.",
+        hasNext ? "Ir al siguiente bloque →" : "Volver al mapa",
+        () => {
+          closeModal();
+          if (hasNext) startStage(STAGES[stageIdx + 1].id);
+          else showMap();
+        },
+        "Ver mapa",
+        () => {
+          closeModal();
+          showMap();
+        }
+      );
+      return;
+    }
+
+    currentTask = queue[0];
+    const item = ELEMENTS[currentTask.idx];
+    hintLevel = 0;
+    waitingNext = false;
+
+    document.getElementById("word-category").textContent = item.group;
+    document.getElementById("hint-display").textContent = "";
+
+    const promptLabel = document.getElementById("prompt-label");
+    const promptDisplay = document.getElementById("prompt-display");
+    const modePill = document.getElementById("mode-pill");
+    const input = document.getElementById("answer-input");
+    const charBar = document.getElementById("main-char-bar");
+    const tip = document.getElementById("pencil-tip");
+
+    if (currentTask.dir === "sym2name") {
+      modePill.textContent = "Símbol → Nom";
+      promptLabel.textContent = "Escribe el nombre del elemento en valenciano:";
+      promptDisplay.innerHTML = '<div class="symbol-tile">' + item.symbol + '<small>Símbol químic</small></div>';
+      input.placeholder = "Escribe el nombre en valenciano...";
+      charBar.classList.remove("hidden");
+      tip.textContent = "✍️ Escribe el nombre con lápiz o teclado (fíjate en los acentos y l·l)";
+    } else {
+      modePill.textContent = "Nom → Símbol";
+      promptLabel.textContent = "Escribe el símbolo químico de:";
+      promptDisplay.textContent = item.name;
+      input.placeholder = "Ej: Fe, Na, Au...";
+      charBar.classList.add("hidden");
+      tip.textContent = "✍️ Escribe el símbolo químico (1ª letra mayúscula, 2ª minúscula)";
+    }
+
+    input.value = "";
+    input.className = "pencil-input";
+    input.disabled = false;
+
+    const fb = document.getElementById("feedback-banner");
+    fb.className = "feedback-banner";
+    fb.textContent = "";
+
+    document.getElementById("btn-submit").textContent = "Comprobar ✓";
+    setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+  }
+
+  function normalizeName(str) {
+    return String(str || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[’‘`´]/g, "'")
+      .replace(/l\.l/g, "l·l")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function normalizeSymbol(str) {
+    return String(str || "").trim().replace(/\s+/g, "");
+  }
+
+  function getExpectedTarget(task) {
+    const item = ELEMENTS[task.idx];
+    return task.dir === "sym2name" ? item.name : item.symbol;
+  }
+
+  function checkAnswer(userRaw, task) {
+    const item = ELEMENTS[task.idx];
+    if (task.dir === "sym2name") {
+      const u = normalizeName(userRaw);
+      if (!u) return false;
+      if (u === normalizeName(item.name)) return true;
+      // Tungsté (o wolframi) accepts full form or either variant
+      if (item.symbol === "W") {
+        return u === "tungsté" || u === "wolframi" || u === "tungstè";
+      }
+      return false;
+    } else {
+      // Symbol check: exact case (1st letter uppercase, 2nd lowercase)
+      const u = normalizeSymbol(userRaw);
+      return u === item.symbol;
+    }
+  }
+
+  function revealHint() {
+    if (waitingNext || correctionModalOpen || !currentTask) return;
+    const item = ELEMENTS[currentTask.idx];
+    const target = currentTask.dir === "sym2name"
+      ? (item.symbol === "W" ? "Tungsté" : item.name)
+      : item.symbol;
+
+    hintLevel++;
+    state.xp = Math.max(0, state.xp - 5);
+    updateHUD();
+    saveState();
+
+    const revealed = target.split("").map((ch, i) => {
+      if (ch === " ") return " ";
+      if (i < hintLevel) return ch;
+      return "_";
+    }).join("");
+
+    document.getElementById("hint-display").textContent = revealed;
+    try { document.getElementById("answer-input").focus(); } catch (e) {}
+  }
+
+  function openErrorModal(userRaw, task) {
+    correctionModalOpen = true;
+    modalOpenedAt = Date.now();
+
+    const item = ELEMENTS[task.idx];
+    const correctText = getExpectedTarget(task);
+
+    document.getElementById("error-user-typed").textContent = userRaw.trim();
+    document.getElementById("error-correct-label").textContent =
+      task.dir === "sym2name" ? "Nombre correcto en valenciano" : "Símbolo químico correcto (mayúscula/minúscula)";
+    document.getElementById("error-correct-word").textContent = correctText;
+    document.getElementById("error-pair-sub").textContent = item.symbol + "  ↔  " + item.name;
+
+    const modalCharBar = document.getElementById("modal-char-bar");
+    if (task.dir === "sym2name") {
+      modalCharBar.classList.remove("hidden");
+    } else {
+      modalCharBar.classList.add("hidden");
+    }
+
+    const cInput = document.getElementById("correction-input");
+    cInput.value = "";
+    cInput.className = "correction-input";
+    cInput.disabled = false;
+
+    const cMsg = document.getElementById("correction-msg");
+    cMsg.className = "correction-msg";
+    cMsg.textContent = "";
+
+    const btn = document.getElementById("btn-check-correction");
+    btn.disabled = false;
+    btn.textContent = "Comprobar corrección ✓";
+
+    document.getElementById("error-modal-backdrop").classList.remove("hidden");
+
+    setTimeout(() => {
+      try { cInput.focus(); } catch (e) {}
+    }, 80);
+  }
+
+  function handleCheckCorrection() {
+    if (!correctionModalOpen || !currentTask) return;
+    if (Date.now() - modalOpenedAt < 250) return;
+
+    const cInput = document.getElementById("correction-input");
+    const cMsg = document.getElementById("correction-msg");
+    const val = cInput.value;
+
+    if (!val.trim()) {
+      cMsg.className = "correction-msg";
+      cMsg.textContent = "Escribe la respuesta correcta para poder seguir.";
+      try { cInput.focus(); } catch (e) {}
+      return;
+    }
+
+    if (checkAnswer(val, currentTask)) {
+      cInput.className = "correction-input ok";
+      cInput.disabled = true;
+      cMsg.className = "correction-msg ok";
+      cMsg.textContent = "✅ ¡Correcto! Lo volveremos a repasar en un momento.";
+      document.getElementById("btn-check-correction").disabled = true;
+
+      setTimeout(() => {
+        document.getElementById("error-modal-backdrop").classList.add("hidden");
+        correctionModalOpen = false;
+        nextQuestion();
+      }, 700);
+    } else {
+      cInput.className = "correction-input";
+      cMsg.className = "correction-msg";
+      cMsg.textContent = currentTask.dir === "sym2name"
+        ? "Todavía no coincide. Fíjate bien en los acentos y l·l y vuelve a escribirlo."
+        : "Todavía no coincide. Recuerda: 1ª letra MAYÚSCULA y 2ª minúscula (ej: Na, Fe).";
+      try {
+        cInput.focus();
+        cInput.select();
+      } catch (e) {}
+    }
+  }
+
+  function handleCheckOrNext() {
+    if (correctionModalOpen) return;
+
+    if (waitingNext) {
+      nextQuestion();
+      return;
+    }
+
+    const input = document.getElementById("answer-input");
+    const userRaw = input.value;
+    if (!userRaw.trim()) {
+      try { input.focus(); } catch (e) {}
+      return;
+    }
+
+    const item = ELEMENTS[currentTask.idx];
+    const ok = checkAnswer(userRaw, currentTask);
+    const fb = document.getElementById("feedback-banner");
+    const submitBtn = document.getElementById("btn-submit");
+
+    input.disabled = true;
+    queue.shift();
+
+    if (ok) {
+      waitingNext = true;
+      state.streak++;
+      const bonus = Math.min(state.streak * 2, 20);
+      const earned = 10 + bonus;
+      state.xp += earned;
+
+      if (!state.mastered[currentStageId].includes(currentTask.idx)) {
+        state.mastered[currentStageId].push(currentTask.idx);
+      }
+
+      input.classList.add("correct");
+      fb.className = "feedback-banner ok";
+      fb.textContent = '¡Correcto! ' + item.symbol + ' = ' + item.name + ' (+' + earned + ' XP · Racha ' + state.streak + ' 🔥)';
+      submitBtn.textContent = "Siguiente elemento →";
+
+      updateHUD();
+      updateStageProgressUI();
+      saveState();
+    } else {
+      state.streak = 0;
+      // Re-insert soon, flipping direction sometimes or keeping to reinforce
+      const insertPos = Math.min(queue.length, 2);
+      queue.splice(insertPos, 0, { idx: currentTask.idx, dir: currentTask.dir });
+
+      input.classList.add("wrong");
+      updateHUD();
+      updateStageProgressUI();
+      saveState();
+
+      openErrorModal(userRaw, currentTask);
+    }
+  }
+
+  function showModal(emoji, title, body, primaryLabel, onPrimary, secondaryLabel, onSecondary) {
+    document.getElementById("modal-emoji").textContent = emoji;
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").textContent = body;
+
+    const pBtn = document.getElementById("modal-primary-btn");
+    pBtn.textContent = primaryLabel;
+    pBtn.onclick = onPrimary;
+
+    const sBtn = document.getElementById("modal-secondary-btn");
+    if (secondaryLabel && onSecondary) {
+      sBtn.textContent = secondaryLabel;
+      sBtn.classList.remove("hidden");
+      sBtn.onclick = onSecondary;
+    } else {
+      sBtn.classList.add("hidden");
+    }
+
+    document.getElementById("modal-backdrop").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal-backdrop").classList.add("hidden");
+  }
+
+  document.getElementById("btn-back-map").addEventListener("click", showMap);
+  document.getElementById("btn-reset-current-stage").addEventListener("click", () => {
+    if (currentStageId) resetStageProgress(currentStageId);
+  });
+
+  document.getElementById("btn-reset-timer").addEventListener("click", () => {
+    state.remainingSeconds = SESSION_SECONDS;
+    timerPaused = false;
+    saveState();
+    updateHUD();
+  });
+
+  document.getElementById("btn-hint").addEventListener("click", revealHint);
+  document.getElementById("btn-submit").addEventListener("click", handleCheckOrNext);
+  document.getElementById("btn-check-correction").addEventListener("click", handleCheckCorrection);
+
+  document.getElementById("answer-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      e.stopPropagation();
+      handleCheckOrNext();
+    }
+  });
+
+  document.getElementById("correction-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      e.stopPropagation();
+      handleCheckCorrection();
+    }
+  });
+
+  buildCharBar("main-char-bar", "answer-input");
+  buildCharBar("modal-char-bar", "correction-input");
+  loadState();
+  updateHUD();
+  renderMap();
+  startTimer();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>5º Primaria · Tests de Vocabulario</title>
+  <style>
+    :root {
+      --bg: #f3f7f2;
+      --card: #ffffff;
+      --primary: #2d7a47;
+      --primary-dark: #1f5932;
+      --primary-light: #e6f4ea;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f5932 0%, #2d7a47 100%);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span.subtitle {
+      font-size: 0.84rem;
+      opacity: 0.9;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+      flex: 1;
+    }
+
+    .intro-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .intro-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+    }
+
+    .intro-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 2px solid transparent;
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .test-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 2px solid #bbf7d0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .test-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
+    }
+
+    .test-card.completed {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge.valencia {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge.ingles {
+      background: #e6f4ea;
+      color: #1f5932;
+    }
+
+    .card-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .card-title {
+      margin: 10px 0 6px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meta-tag {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .progress-wrap {
+      margin-top: 2px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .test-card.completed .progress-fill {
+      background: var(--accent);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .xp-chip {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 8px 12px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .btn-open {
+      flex: 1;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-open:hover {
+      background: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-icon">🎒</span>
+    <div>
+      <h1>5º Primaria · Zona de Estudio</h1>
+      <span class="subtitle">Tests interactivos de vocabulario</span>
+    </div>
+  </div>
+  <div class="hud">
+    <a class="pill-btn" href="index.html">← Cambiar curso</a>
+    <div class="pill">📚 <span id="hud-count">0</span> tests</div>
+    <div class="pill">⭐ <span id="hud-total-xp">0</span> XP totales</div>
+  </div>
+</header>
+
+<main>
+  <section class="intro-card">
+    <div>
+      <h2>Elige un test de 5º Primaria para practicar</h2>
+      <p>Tu progreso y tus puntos XP se guardan automáticamente en este dispositivo.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+  </section>
+
+  <section class="tests-grid" id="tests-grid"></section>
+</main>
+
+<footer>
+  Consejo para iPad: pulsa <strong>Compartir → Añadir a pantalla de inicio</strong> para abrirlo como una app.
+</footer>
+
+<script>
+(function() {
+  /* =========================================================================
+     LISTA DE TESTS DE 5º PRIMARIA
+     Para añadir un nuevo test de 5º Primaria en el futuro:
+     1. Sube el nuevo archivo .html a la misma carpeta del repositorio.
+     2. Añade un nuevo bloque { ... } al final de esta lista TESTS.
+     ========================================================================= */
+  const TESTS = [
+    {
+      id: "ingles-unit2",
+      subject: "Inglés",
+      badgeClass: "ingles",
+      emoji: "🦁",
+      title: "Safari Explorer · Unit 2",
+      desc: "Why are some wild animals endangered? Vocabulario de animales, hábitats, adjetivos y verbos.",
+      wordsLabel: "74 palabras",
+      stagesLabel: "11 etapas",
+      totalStages: 11,
+      stageSizes: {
+        s1: 10, s2: 10, s3: 20, s4: 10, s5: 10, s6: 20,
+        s7: 10, s8: 10, s9: 20, s10: 14, s11: 74
+      },
+      file: "vocabulary-unit2.html",
+      storageKey: "safari_unit2_independent_v6"
+    },
+    {
+      id: "valencia-18-fitxes",
+      subject: "Valencià",
+      badgeClass: "valencia",
+      emoji: "🍊",
+      title: "Vocabulari Valencià · 18 Fitxes",
+      desc: "Repaso completo por temas con escritura a lápiz, teclado de acentos y corrección obligatoria.",
+      wordsLabel: "360 palabras",
+      stagesLabel: "18 fichas",
+      totalStages: 18,
+      defaultStageSize: 20,
+      file: "vocabulari-valencia-18-fitxes.html",
+      storageKey: "valencia_18_fitxes_v1"
+    }
+  ];
+
+  let activeFilter = "Todos";
+
+  function readTestProgress(test) {
+    let xp = 0;
+    let completedStages = 0;
+
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(test.storageKey) : null;
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          xp = Number(data.xp) || 0;
+          if (data.mastered && typeof data.mastered === "object") {
+            Object.keys(data.mastered).forEach((stageId) => {
+              const arr = data.mastered[stageId];
+              if (!Array.isArray(arr)) return;
+              const targetSize = (test.stageSizes && test.stageSizes[stageId])
+                ? test.stageSizes[stageId]
+                : (test.defaultStageSize || 20);
+              if (arr.length >= targetSize) {
+                completedStages++;
+              }
+            });
+          }
+        }
+      }
+    } catch (e) {}
+
+    const pct = test.totalStages > 0
+      ? Math.min(100, Math.round((completedStages / test.totalStages) * 100))
+      : 0;
+
+    return { xp, completedStages, pct };
+  }
+
+  function renderFilters() {
+    const container = document.getElementById("filters");
+    const subjects = ["Todos", ...Array.from(new Set(TESTS.map(t => t.subject)))];
+    container.innerHTML = "";
+
+    subjects.forEach((subj) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn" + (activeFilter === subj ? " active" : "");
+      btn.textContent = subj;
+      btn.addEventListener("click", () => {
+        activeFilter = subj;
+        renderFilters();
+        renderGrid();
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById("tests-grid");
+    grid.innerHTML = "";
+
+    let totalXP = 0;
+    TESTS.forEach((test) => {
+      totalXP += readTestProgress(test).xp;
+    });
+
+    document.getElementById("hud-count").textContent = TESTS.length;
+    document.getElementById("hud-total-xp").textContent = totalXP;
+
+    const visibleTests = activeFilter === "Todos"
+      ? TESTS
+      : TESTS.filter(t => t.subject === activeFilter);
+
+    visibleTests.forEach((test) => {
+      const progress = readTestProgress(test);
+      const isComplete = progress.completedStages >= test.totalStages && test.totalStages > 0;
+
+      const card = document.createElement("article");
+      card.className = "test-card" + (isComplete ? " completed" : "");
+
+      card.innerHTML =
+        '<div>' +
+          '<div class="card-top">' +
+            '<span class="badge ' + (test.badgeClass || "") + '">' + test.subject + '</span>' +
+            '<span class="card-emoji">' + (isComplete ? "🏆" : test.emoji) + '</span>' +
+          '</div>' +
+          '<h3 class="card-title">' + test.title + '</h3>' +
+          '<p class="card-desc">' + test.desc + '</p>' +
+          '<div class="meta-tags">' +
+            '<span class="meta-tag">📝 ' + test.wordsLabel + '</span>' +
+            '<span class="meta-tag">🗺️ ' + test.stagesLabel + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="progress-wrap">' +
+          '<div class="progress-label">' +
+            '<span>Progreso</span>' +
+            '<span>' + progress.completedStages + ' / ' + test.totalStages + ' (' + progress.pct + '%)</span>' +
+          '</div>' +
+          '<div class="progress-bar">' +
+            '<div class="progress-fill" style="width: ' + progress.pct + '%;"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card-footer">' +
+          '<span class="xp-chip">⭐ ' + progress.xp + ' XP</span>' +
+          '<a class="btn-open" href="' + test.file + '">' +
+            (progress.completedStages > 0 || progress.xp > 0 ? "Continuar test →" : "Abrir test →") +
+          '</a>' +
+        '</div>';
+
+      grid.appendChild(card);
+    });
+  }
+
+  renderFilters();
+  renderGrid();
+})();
+</script>
+</body>
+</html>

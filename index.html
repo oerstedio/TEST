@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Zona de Estudio · Selección de Curso</title>
+  <style>
+    :root {
+      --bg: #f3f7f2;
+      --card: #ffffff;
+      --primary: #2d7a47;
+      --primary-dark: #1f5932;
+      --primary-light: #e6f4ea;
+      --eso: #1d4ed8;
+      --eso-dark: #1e3a8a;
+      --eso-light: #dbeafe;
+      --accent: #f59e0b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f5932 0%, #2d7a47 100%);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span.subtitle {
+      font-size: 0.86rem;
+      opacity: 0.92;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 16px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .intro-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .intro-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      color: var(--primary-dark);
+    }
+
+    .intro-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #bbf7d0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .course-card.eso {
+      border-color: #bfdbfe;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .course-card.eso .badge {
+      background: var(--eso-light);
+      color: var(--eso-dark);
+    }
+
+    .card-emoji {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .card-title {
+      margin: 12px 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .meta-tag {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 10px;
+    }
+
+    .btn-enter {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .course-card:hover .btn-enter {
+      background: var(--primary-dark);
+    }
+
+    .course-card.eso .btn-enter {
+      background: var(--eso);
+    }
+
+    .course-card.eso:hover .btn-enter {
+      background: var(--eso-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-icon">🎓</span>
+    <div>
+      <h1>Zona de Estudio</h1>
+      <span class="subtitle">Plataforma interactiva de repaso y aprendizaje</span>
+    </div>
+  </div>
+  <div class="pill">📚 Selecciona tu curso</div>
+</header>
+
+<main>
+  <section class="intro-card">
+    <h2>¿Qué curso vas a practicar hoy?</h2>
+    <p>Elige tu nivel educativo para acceder a sus tests y aplicaciones de estudio.</p>
+  </section>
+
+  <section class="courses-grid">
+    <a class="course-card primaria" href="5-primaria.html">
+      <div>
+        <div class="card-top">
+          <span class="badge">Educación Primaria</span>
+          <span class="card-emoji">🎒</span>
+        </div>
+        <h3 class="card-title">5º PRIMARIA</h3>
+        <p class="card-desc">Tests interactivos de vocabulario con escritura con lápiz, rachas de puntos XP y seguimiento de progreso.</p>
+        <div class="meta-tags">
+          <span class="meta-tag">🇬🇧 Inglés · Unit 2</span>
+          <span class="meta-tag">🍊 Valencià · 18 Fitxes</span>
+        </div>
+      </div>
+      <div class="btn-enter">Entrar a 5º Primaria →</div>
+    </a>
+
+    <a class="course-card eso" href="3-eso.html">
+      <div>
+        <div class="card-top">
+          <span class="badge">Educación Secundaria</span>
+          <span class="card-emoji">🧭</span>
+        </div>
+        <h3 class="card-title">3º ESO</h3>
+        <p class="card-desc">Menú de aplicaciones y herramientas interactivas diseñadas para reforzar las asignaturas de 3º de la ESO.</p>
+        <div class="meta-tags">
+          <span class="meta-tag">📱 Aplicaciones de estudio</span>
+          <span class="meta-tag">🚀 Nuevo espacio</span>
+        </div>
+      </div>
+      <div class="btn-enter">Entrar a 3º ESO →</div>
+    </a>
+  </section>
+</main>
+
+<footer>
+  Consejo para iPad: pulsa <strong>Compartir → Añadir a pantalla de inicio</strong> para abrirlo como una app.
+</footer>
+
+</body>
+</html>

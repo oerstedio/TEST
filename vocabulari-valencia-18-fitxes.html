@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Vocabulari Valencià · 18 Fitxes</title>
+  <style>
+    :root {
+      --bg: #f3f7f2;
+      --card: #ffffff;
+      --primary: #2d7a47;
+      --primary-dark: #1f5932;
+      --primary-light: #e6f4ea;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-dark: #991b1b;
+      --danger-light: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --locked: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f5932 0%, #2d7a47 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span.subtitle {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      flex: 1;
+    }
+
+    .map-intro {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .map-intro h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .map-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .stage-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stage-card.unlocked {
+      border-color: #bbf7d0;
+    }
+
+    .stage-card.completed {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+    }
+
+    .stage-card.locked {
+      background: #f8fafc;
+      border-color: var(--locked);
+      opacity: 0.82;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .stage-badge.locked-badge {
+      background: var(--locked);
+      color: var(--muted);
+    }
+
+    .stage-title {
+      margin: 8px 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .stage-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stage-card.completed .progress-fill {
+      background: var(--accent);
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .play-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .arena {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .arena-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .prompt-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .spanish-word {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: var(--text);
+      margin: 4px 0 16px;
+      line-height: 1.2;
+    }
+
+    .hint-box {
+      min-height: 28px;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.2rem;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pencil-zone {
+      max-width: 640px;
+      margin: 0 auto 14px;
+    }
+
+    .pencil-input {
+      width: 100%;
+      height: 84px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid var(--primary);
+      border-radius: 18px;
+      background: #f6fbf7;
+      color: var(--text);
+      padding: 10px 16px;
+      outline: none;
+    }
+
+    .pencil-input.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .pencil-input.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #7f1d1d;
+    }
+
+    .pencil-tip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .char-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px auto 16px;
+      max-width: 640px;
+    }
+
+    .char-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .char-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      padding: 13px 28px;
+      border-radius: 14px;
+      min-width: 180px;
+    }
+
+    .feedback-banner {
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .feedback-banner.ok {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-emoji {
+      font-size: 3.1rem;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      color: var(--primary-dark);
+    }
+
+    .modal-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Emergente grande de corrección obligatoria */
+    .error-modal-card {
+      max-width: 620px;
+      border: 4px solid var(--danger);
+      padding: 28px 24px;
+    }
+
+    .error-modal-card h3 {
+      color: var(--danger-dark);
+      font-size: 1.4rem;
+    }
+
+    .wrong-attempt-pill {
+      display: inline-block;
+      background: var(--danger-light);
+      color: var(--danger-dark);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .correct-word-box {
+      background: #fef3c7;
+      border: 3px solid var(--accent);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 10px 0 18px;
+    }
+
+    .correct-word-label {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .correct-word-big {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      color: #1e293b;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    .correction-instruction {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px !important;
+    }
+
+    .correction-input {
+      width: 100%;
+      height: 76px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid var(--danger);
+      border-radius: 16px;
+      background: #fff5f5;
+      color: var(--text);
+      padding: 8px 14px;
+      outline: none;
+    }
+
+    .correction-input.ok {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .correction-msg {
+      min-height: 24px;
+      margin: 8px 0 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--danger-dark);
+    }
+
+    .correction-msg.ok {
+      color: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span style="font-size: 1.7rem;">🍊</span>
+    <div>
+      <h1>Vocabulari Valencià · 18 Fitxes</h1>
+      <span class="subtitle">360 paraules i expressions per temes</span>
+    </div>
+  </div>
+  <div class="hud">
+    <a class="pill-btn" href="index.html">🏠 Inicio</a>
+    <div class="pill">⭐ <span id="hud-xp">0</span> XP</div>
+    <div class="pill">🔥 <span id="hud-streak">0</span></div>
+    <div class="pill">⏱️ <span id="hud-timer">10:00</span></div>
+    <button class="pill-btn" id="btn-reset-timer" type="button">🔄 Reiniciar tiempo</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-map">
+    <div class="map-intro">
+      <div>
+        <h2>Mapa de Fitxes (18 Temes)</h2>
+        <p>Completa cada fitxa al <strong>100%</strong> per a desbloquejar la següent.</p>
+      </div>
+      <div style="font-weight: 800; color: var(--primary-dark); font-size: 0.92rem;">
+        Fitxes superades: <span id="total-completed">0</span> / 18
+      </div>
+    </div>
+
+    <div class="stages-grid" id="stages-grid"></div>
+  </section>
+
+  <section id="view-play" class="hidden">
+    <div class="play-topbar">
+      <button class="btn btn-ghost" id="btn-back-map" type="button">← Volver al mapa</button>
+      <div style="font-weight: 800; color: var(--primary-dark);" id="play-stage-title">Fitxa 1</div>
+      <button class="btn btn-ghost" id="btn-reset-current-stage" type="button">🔄 Reiniciar este nivel</button>
+    </div>
+
+    <div class="arena">
+      <div class="arena-meta">
+        <span class="cat-tag" id="word-category">Fitxa 1</span>
+        <span>Dominadas en este nivel: <strong id="stage-progress-text">0 / 20</strong></span>
+      </div>
+
+      <div class="progress-bar" style="margin-bottom: 20px;">
+        <div class="progress-fill" id="stage-progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <div class="prompt-label">Escribe en valenciano:</div>
+      <div class="spanish-word" id="spanish-prompt">el padre</div>
+
+      <div class="hint-box" id="hint-display"></div>
+
+      <div class="pencil-zone">
+        <input
+          type="text"
+          id="answer-input"
+          class="pencil-input"
+          placeholder="Escribe aquí con tu lápiz o teclado..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          lang="ca"
+        />
+        <div class="pencil-tip">✍️ Escribe con lápiz o teclado y pulsa Comprobar</div>
+      </div>
+
+      <div class="char-bar" id="main-char-bar"></div>
+
+      <div class="controls-row">
+        <button class="btn btn-ghost" id="btn-hint" type="button">💡 Pista (-5 XP)</button>
+        <button class="btn btn-check" id="btn-submit" type="button">Comprobar ✓</button>
+      </div>
+
+      <div class="feedback-banner" id="feedback-banner"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal general (fin de nivel / fin de tiempo) -->
+<div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-emoji" id="modal-emoji">🏆</div>
+    <h3 id="modal-title">¡Nivel completado!</h3>
+    <p id="modal-body">Has dominado el 100% de las palabras de esta ficha.</p>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button class="btn btn-primary" id="modal-primary-btn" type="button">Continuar</button>
+      <button class="btn btn-ghost hidden" id="modal-secondary-btn" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Emergente GRANDE de corrección obligatoria al fallar (PC, Mac, iPad y móvil) -->
+<div class="modal-backdrop hidden" id="error-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="error-modal-title">
+  <div class="modal-card error-modal-card">
+    <div class="modal-emoji">✍️</div>
+    <h3 id="error-modal-title">¡Ups! Fíjate bien en cómo se escribe</h3>
+    <div class="wrong-attempt-pill">Has escrito: <span id="error-user-typed"></span></div>
+
+    <div class="correct-word-box">
+      <div class="correct-word-label">Forma correcta en valenciano</div>
+      <div class="correct-word-big" id="error-correct-word">el pare</div>
+    </div>
+
+    <p class="correction-instruction">Escríbela correctamente abajo para poder continuar el test:</p>
+
+    <input
+      type="text"
+      id="correction-input"
+      class="correction-input"
+      placeholder="Copia aquí la palabra correcta..."
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      lang="ca"
+    />
+
+    <div class="char-bar" id="modal-char-bar" style="margin: 10px auto 6px;"></div>
+    <div class="correction-msg" id="correction-msg"></div>
+
+    <button class="btn btn-check" id="btn-check-correction" type="button" style="width: 100%;">
+      Comprobar corrección ✓
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const VOCAB = [{"va": "el pare", "es": "el padre", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la mare", "es": "la madre", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el fill", "es": "el hijo", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la filla", "es": "la hija", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el germà", "es": "el hermano", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la germana", "es": "la hermana", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el iaio / l'avi", "es": "el abuelo", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la iaia / l'àvia", "es": "la abuela", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el net", "es": "el nieto", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la neta", "es": "la nieta", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el tio / l'oncle", "es": "el tío", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la tia", "es": "la tía", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el cosí", "es": "el primo", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la cosina", "es": "la prima", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el nebot", "es": "el sobrino", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la neboda", "es": "la sobrina", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el marit", "es": "el marido", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la dona / l'esposa", "es": "la mujer / esposa", "cat": "Fitxa 1 · Membres de la família"}, {"va": "el sogre", "es": "el suegro", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la sogra", "es": "la suegra", "cat": "Fitxa 1 · Membres de la família"}, {"va": "la poma", "es": "la manzana", "cat": "Fitxa 2 · Fruites"}, {"va": "la pera", "es": "la pera", "cat": "Fitxa 2 · Fruites"}, {"va": "el plàtan", "es": "el plátano", "cat": "Fitxa 2 · Fruites"}, {"va": "la taronja", "es": "la naranja", "cat": "Fitxa 2 · Fruites"}, {"va": "la mandarina", "es": "la mandarina", "cat": "Fitxa 2 · Fruites"}, {"va": "la llima", "es": "el limón", "cat": "Fitxa 2 · Fruites"}, {"va": "la bresquilla", "es": "el melocotón", "cat": "Fitxa 2 · Fruites"}, {"va": "l'albercoc", "es": "el albaricoque", "cat": "Fitxa 2 · Fruites"}, {"va": "la cirera", "es": "la cereza", "cat": "Fitxa 2 · Fruites"}, {"va": "la maduixa", "es": "la fresa", "cat": "Fitxa 2 · Fruites"}, {"va": "el raïm", "es": "la uva", "cat": "Fitxa 2 · Fruites"}, {"va": "el meló d'Alger", "es": "la sandía", "cat": "Fitxa 2 · Fruites"}, {"va": "el meló", "es": "el melón", "cat": "Fitxa 2 · Fruites"}, {"va": "la pinya", "es": "la piña", "cat": "Fitxa 2 · Fruites"}, {"va": "el kiwi", "es": "el kiwi", "cat": "Fitxa 2 · Fruites"}, {"va": "la pruna", "es": "la ciruela", "cat": "Fitxa 2 · Fruites"}, {"va": "la figa", "es": "el higo", "cat": "Fitxa 2 · Fruites"}, {"va": "la magrana", "es": "la granada", "cat": "Fitxa 2 · Fruites"}, {"va": "el coco", "es": "el coco", "cat": "Fitxa 2 · Fruites"}, {"va": "el caqui", "es": "el caqui", "cat": "Fitxa 2 · Fruites"}, {"va": "la tomaca", "es": "el tomate", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la creïlla", "es": "la patata", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la carlota", "es": "la zanahoria", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "l'encisam", "es": "la lechuga", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la ceba", "es": "la cebolla", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "l'all", "es": "el ajo", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "el pimentó", "es": "el pimiento", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "el cogombre", "es": "el pepino", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la carxofa", "es": "la alcachofa", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la bajoca", "es": "la judía verde", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "el pèsol", "es": "el guisante", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la fava", "es": "el haba", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "el bròquil", "es": "el brócoli", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la coliflor", "es": "la coliflor", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la carabassa", "es": "la calabaza", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "el carabassí", "es": "el calabacín", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "l'albergínia", "es": "la berenjena", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "els espinacs", "es": "las espinacas", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "el bolet / xampinyó", "es": "la seta / champiñón", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "la dacsa / el panís", "es": "el maíz", "cat": "Fitxa 3 · Verdures i hortalisses"}, {"va": "el llapis", "es": "el lápiz", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el bolígraf", "es": "el bolígrafo", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la goma d'esborrar", "es": "la goma de borrar", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la maquineta", "es": "el sacapuntas", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el regle", "es": "la regla", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "les tisores", "es": "las tijeras", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la cola / pegament", "es": "el pegamento", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el retolador", "es": "el rotulador", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la motxilla", "es": "la mochila", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "l'estoig", "es": "el estuche", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la llibreta", "es": "la libreta / cuaderno", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el llibre", "es": "el libro", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el full / el paper", "es": "la hoja / el papel", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la carpeta", "es": "la carpeta", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la pissarra", "es": "la pizarra", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el guix", "es": "la tiza", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el pupitre / la taula", "es": "el pupitre / la mesa", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la cadira", "es": "la silla", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "la paperera", "es": "la papelera", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el mapa", "es": "el mapa", "cat": "Fitxa 4 · Objectes i mobiliari escolar"}, {"va": "el llit", "es": "la cama", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "l'armari", "es": "el armario", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "el sofà", "es": "el sofá", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la taula", "es": "la mesa", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la cadira", "es": "la silla", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "el llum / la làmpada", "es": "la lámpara", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "l'espill", "es": "el espejo", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la finestra", "es": "la ventana", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la porta", "es": "la puerta", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la catifa", "es": "la alfombra", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la cortina", "es": "la cortina", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "el coixí", "es": "el cojín / almohada", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "el llençol", "es": "la sábana", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la manta", "es": "la manta", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la nevera", "es": "la nevera", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "el forn", "es": "el horno", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la llavadora", "es": "la lavadora", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "el plat", "es": "el plato", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "el got", "es": "el vaso", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "la granera", "es": "la escoba", "cat": "Fitxa 5 · Objectes i mobiliari de la llar"}, {"va": "l'ordinador", "es": "el ordenador", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "l'ordinador portàtil", "es": "el portátil", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la tauleta", "es": "la tableta", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el telèfon mòbil", "es": "el teléfono móvil", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la pantalla", "es": "la pantalla", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el teclat", "es": "el teclado", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el ratolí", "es": "el ratón", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la impressora", "es": "la impresora", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "els auriculars", "es": "los auriculares", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "l'altaveu", "es": "el altavoz", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el micròfon", "es": "el micrófono", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la càmera de fotos", "es": "la cámara de fotos", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la televisió", "es": "la televisión", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el comandament", "es": "el mando a distancia", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la videoconsola", "es": "la videoconsola", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el carregador", "es": "el cargador", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la bateria", "es": "la batería", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "la memòria USB", "es": "la memoria USB", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el rellotge intel·ligent", "es": "el reloj inteligente", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "l'encaminador / rúter", "es": "el router", "cat": "Fitxa 6 · Dispositius electrònics"}, {"va": "el gos", "es": "el perro", "cat": "Fitxa 7 · Animals"}, {"va": "el gat", "es": "el gato", "cat": "Fitxa 7 · Animals"}, {"va": "el cavall", "es": "el caballo", "cat": "Fitxa 7 · Animals"}, {"va": "la vaca", "es": "la vaca", "cat": "Fitxa 7 · Animals"}, {"va": "el porc", "es": "el cerdo", "cat": "Fitxa 7 · Animals"}, {"va": "l'ovella", "es": "la oveja", "cat": "Fitxa 7 · Animals"}, {"va": "la gallina", "es": "la gallina", "cat": "Fitxa 7 · Animals"}, {"va": "el conill", "es": "el conejo", "cat": "Fitxa 7 · Animals"}, {"va": "l'ocell", "es": "el pájaro", "cat": "Fitxa 7 · Animals"}, {"va": "l'àguila", "es": "el águila", "cat": "Fitxa 7 · Animals"}, {"va": "el mussol", "es": "el búho", "cat": "Fitxa 7 · Animals"}, {"va": "la granota", "es": "la rana", "cat": "Fitxa 7 · Animals"}, {"va": "la tortuga", "es": "la tortuga", "cat": "Fitxa 7 · Animals"}, {"va": "la serp", "es": "la serpiente", "cat": "Fitxa 7 · Animals"}, {"va": "el peix", "es": "el pez", "cat": "Fitxa 7 · Animals"}, {"va": "el dofí", "es": "el delfín", "cat": "Fitxa 7 · Animals"}, {"va": "la balena", "es": "la ballena", "cat": "Fitxa 7 · Animals"}, {"va": "la papallona", "es": "la mariposa", "cat": "Fitxa 7 · Animals"}, {"va": "l'abella", "es": "la abeja", "cat": "Fitxa 7 · Animals"}, {"va": "la formiga", "es": "la hormiga", "cat": "Fitxa 7 · Animals"}, {"va": "la samarreta", "es": "la camiseta", "cat": "Fitxa 8 · Roba i complements"}, {"va": "la camisa", "es": "la camisa", "cat": "Fitxa 8 · Roba i complements"}, {"va": "el jersei", "es": "el jersey", "cat": "Fitxa 8 · Roba i complements"}, {"va": "la dessuadora", "es": "la sudadera", "cat": "Fitxa 8 · Roba i complements"}, {"va": "els pantalons", "es": "los pantalones", "cat": "Fitxa 8 · Roba i complements"}, {"va": "els pantalons curts", "es": "los pantalones cortos", "cat": "Fitxa 8 · Roba i complements"}, {"va": "la faldilla", "es": "la falda", "cat": "Fitxa 8 · Roba i complements"}, {"va": "el vestit", "es": "el vestido", "cat": "Fitxa 8 · Roba i complements"}, {"va": "la jaqueta", "es": "la chaqueta", "cat": "Fitxa 8 · Roba i complements"}, {"va": "l'abric", "es": "el abrigo", "cat": "Fitxa 8 · Roba i complements"}, {"va": "l'impermeable", "es": "el impermeable", "cat": "Fitxa 8 · Roba i complements"}, {"va": "els calcetins", "es": "los calcetines", "cat": "Fitxa 8 · Roba i complements"}, {"va": "les sabates", "es": "los zapatos", "cat": "Fitxa 8 · Roba i complements"}, {"va": "les sabatilles esportives", "es": "las zapatillas", "cat": "Fitxa 8 · Roba i complements"}, {"va": "les botes", "es": "las botas", "cat": "Fitxa 8 · Roba i complements"}, {"va": "les xancletes", "es": "las chanclas", "cat": "Fitxa 8 · Roba i complements"}, {"va": "el banyador", "es": "el bañador", "cat": "Fitxa 8 · Roba i complements"}, {"va": "el pijama", "es": "el pijama", "cat": "Fitxa 8 · Roba i complements"}, {"va": "la bufanda", "es": "la bufanda", "cat": "Fitxa 8 · Roba i complements"}, {"va": "la gorra", "es": "la gorra", "cat": "Fitxa 8 · Roba i complements"}, {"va": "gener", "es": "enero", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "febrer", "es": "febrero", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "març", "es": "marzo", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "abril", "es": "abril", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "maig", "es": "mayo", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "juny", "es": "junio", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "juliol", "es": "julio", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "agost", "es": "agosto", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "setembre", "es": "septiembre", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "octubre", "es": "octubre", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "novembre", "es": "noviembre", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "desembre", "es": "diciembre", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "la primavera", "es": "la primavera", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "l'estiu", "es": "el verano", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "la tardor", "es": "el otoño", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "l'hivern", "es": "el invierno", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "l'any", "es": "el año", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "el mes", "es": "el mes", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "la setmana", "es": "la semana", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "el calendari", "es": "el calendario", "cat": "Fitxa 9 · Mesos i estacions"}, {"va": "el sol", "es": "el sol", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el núvol", "es": "la nube", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la pluja", "es": "la lluvia", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el ruixat", "es": "el chaparrón", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la neu", "es": "la nieve", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la pedra / granissada", "es": "el granizo", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el vent", "es": "el viento", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la tempesta", "es": "la tormenta", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el llamp", "es": "el rayo / relámpago", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el tro", "es": "el trueno", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la boira", "es": "la niebla", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la gelada", "es": "la helada", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "l'arc de Sant Martí", "es": "el arcoíris", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la calor", "es": "el calor", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el fred", "es": "el frío", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la temperatura", "es": "la temperatura", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el termòmetre", "es": "el termómetro", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "el paraigua", "es": "el paraguas", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "ennuvolat", "es": "nublado", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "assolellat", "es": "soleado", "cat": "Fitxa 10 · L'oratge i el temps atmosfèric"}, {"va": "la muntanya", "es": "la montaña", "cat": "Fitxa 11 · La muntanya"}, {"va": "el cim", "es": "la cima / la cumbre", "cat": "Fitxa 11 · La muntanya"}, {"va": "la serra / serralada", "es": "la sierra / cordillera", "cat": "Fitxa 11 · La muntanya"}, {"va": "la vall", "es": "el valle", "cat": "Fitxa 11 · La muntanya"}, {"va": "el barranc", "es": "el barranco", "cat": "Fitxa 11 · La muntanya"}, {"va": "la cova", "es": "la cueva", "cat": "Fitxa 11 · La muntanya"}, {"va": "la roca / la pedra", "es": "la roca / la piedra", "cat": "Fitxa 11 · La muntanya"}, {"va": "el bosc", "es": "el bosque", "cat": "Fitxa 11 · La muntanya"}, {"va": "el pi", "es": "el pino", "cat": "Fitxa 11 · La muntanya"}, {"va": "la carrasca / l'alzina", "es": "la encina", "cat": "Fitxa 11 · La muntanya"}, {"va": "la senda / el sender", "es": "la senda / el sendero", "cat": "Fitxa 11 · La muntanya"}, {"va": "el riu", "es": "el río", "cat": "Fitxa 11 · La muntanya"}, {"va": "la font", "es": "la fuente", "cat": "Fitxa 11 · La muntanya"}, {"va": "el pont", "es": "el puente", "cat": "Fitxa 11 · La muntanya"}, {"va": "el refugi", "es": "el refugio", "cat": "Fitxa 11 · La muntanya"}, {"va": "la tenda de campanya", "es": "la tienda de campaña", "cat": "Fitxa 11 · La muntanya"}, {"va": "la brúixola", "es": "la brújula", "cat": "Fitxa 11 · La muntanya"}, {"va": "la cantimplora", "es": "la cantimplora", "cat": "Fitxa 11 · La muntanya"}, {"va": "les botes de muntanya", "es": "las botas de montaña", "cat": "Fitxa 11 · La muntanya"}, {"va": "el senderisme", "es": "el senderismo", "cat": "Fitxa 11 · La muntanya"}, {"va": "la platja", "es": "la playa", "cat": "Fitxa 12 · La platja"}, {"va": "la mar / el mar", "es": "el mar", "cat": "Fitxa 12 · La platja"}, {"va": "l'arena", "es": "la arena", "cat": "Fitxa 12 · La platja"}, {"va": "l'ona", "es": "la ola", "cat": "Fitxa 12 · La platja"}, {"va": "la cala", "es": "la cala", "cat": "Fitxa 12 · La platja"}, {"va": "el penya-segat", "es": "el acantilado", "cat": "Fitxa 12 · La platja"}, {"va": "la duna", "es": "la duna", "cat": "Fitxa 12 · La platja"}, {"va": "la petxina", "es": "la concha", "cat": "Fitxa 12 · La platja"}, {"va": "el cranc", "es": "el cangrejo", "cat": "Fitxa 12 · La platja"}, {"va": "l'estrela de mar", "es": "la estrella de mar", "cat": "Fitxa 12 · La platja"}, {"va": "la medusa", "es": "la medusa", "cat": "Fitxa 12 · La platja"}, {"va": "la gavina", "es": "la gaviota", "cat": "Fitxa 12 · La platja"}, {"va": "el para-sol", "es": "la sombrilla", "cat": "Fitxa 12 · La platja"}, {"va": "la tovallola", "es": "la toalla", "cat": "Fitxa 12 · La platja"}, {"va": "el poal", "es": "el cubo", "cat": "Fitxa 12 · La platja"}, {"va": "la pala", "es": "la pala", "cat": "Fitxa 12 · La platja"}, {"va": "les ulleres de bussejar", "es": "las gafas de bucear", "cat": "Fitxa 12 · La platja"}, {"va": "el flotador", "es": "el flotador", "cat": "Fitxa 12 · La platja"}, {"va": "la crema solar", "es": "la crema solar", "cat": "Fitxa 12 · La platja"}, {"va": "el socorrista", "es": "el socorrista", "cat": "Fitxa 12 · La platja"}, {"va": "el futbol", "es": "el fútbol", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el bàsquet", "es": "el baloncesto", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el tennis", "es": "el tenis", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el voleibol", "es": "el voleibol", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "l'handbol", "es": "el balonmano", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la natació", "es": "la natación", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "l'atletisme", "es": "el atletismo", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el ciclisme", "es": "el ciclismo", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la pilota / el baló", "es": "la pelota / el balón", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la raqueta", "es": "la raqueta", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la xarxa", "es": "la red", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la porteria", "es": "la portería", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la cistella", "es": "la canasta", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la bicicleta", "es": "la bicicleta", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el casc", "es": "el casco", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "els patins", "es": "los patines", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el monopatí", "es": "el monopatín", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "la corda de botar", "es": "la cuerda de saltar", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el xiulet", "es": "el silbato", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "el trofeu", "es": "el trofeo", "cat": "Fitxa 13 · Esports i materials esportius"}, {"va": "Bon dia", "es": "Buenos días", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Bona vesprada", "es": "Buenas tardes", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Bona nit", "es": "Buenas noches", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Hola / Com estàs?", "es": "Hola / ¿Cómo estás?", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Adéu / Fins prompte", "es": "Adiós / Hasta pronto", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Per favor", "es": "Por favor", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Gràcies / Moltes gràcies", "es": "Gracias / Muchas gracias", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "De res", "es": "De nada", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Perdó / Disculpa", "es": "Perdón / Disculpa", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Sí / No", "es": "Sí / No", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Quant val? / costa?", "es": "¿Cuánto cuesta?", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "El compte, per favor", "es": "La cuenta, por favor", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "On està...?", "es": "¿Dónde está...?", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "El bany / el lavabo", "es": "El baño / el aseo", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "L'entrada", "es": "La entrada", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "L'eixida", "es": "La salida", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Obert / Tancat", "es": "Abierto / Cerrado", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "L'aigua", "es": "El agua", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "El pa", "es": "El pan", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "Ajuda! / Socors!", "es": "¡Ayuda! / ¡Socorro!", "cat": "Fitxa 14 · Paraules de «supervivència»"}, {"va": "alt / alta", "es": "alto / alta", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "baix / baixa", "es": "bajo / baja", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "gran", "es": "grande", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "menut / menuda", "es": "pequeño / pequeña", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "bonic / bonica", "es": "bonito / bonita", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "lleig / lletja", "es": "feo / fea", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "ràpid / ràpida", "es": "rápido / rápida", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "lent / lenta", "es": "lento / lenta", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "fort / forta", "es": "fuerte", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "dèbil", "es": "débil", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "alegre / content", "es": "alegre / contento", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "trist / trista", "es": "triste", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "simpàtic / simpàtica", "es": "simpático / simpática", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "antipàtic / antipàtica", "es": "antipático / antipática", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "net / neta", "es": "limpio / limpia", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "brut / bruta", "es": "sucio / sucia", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "nou / nova", "es": "nuevo / nueva", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "vell / vella", "es": "viejo / vieja", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "dur / dura", "es": "duro / dura", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "blan / blana", "es": "blando / blanda", "cat": "Fitxa 15 · Paraules per a descriure"}, {"va": "roig / roja", "es": "rojo / roja", "cat": "Fitxa 16 · Els colors"}, {"va": "blau / blava", "es": "azul", "cat": "Fitxa 16 · Els colors"}, {"va": "groc / groga", "es": "amarillo / amarilla", "cat": "Fitxa 16 · Els colors"}, {"va": "verd / verda", "es": "verde", "cat": "Fitxa 16 · Els colors"}, {"va": "taronja", "es": "naranja", "cat": "Fitxa 16 · Els colors"}, {"va": "morat / morada", "es": "morado / morada", "cat": "Fitxa 16 · Els colors"}, {"va": "rosa", "es": "rosa", "cat": "Fitxa 16 · Els colors"}, {"va": "marró", "es": "marrón", "cat": "Fitxa 16 · Els colors"}, {"va": "negre / negra", "es": "negro / negra", "cat": "Fitxa 16 · Els colors"}, {"va": "blanc / blanca", "es": "blanco / blanca", "cat": "Fitxa 16 · Els colors"}, {"va": "gris / grisa", "es": "gris", "cat": "Fitxa 16 · Els colors"}, {"va": "lila", "es": "lila", "cat": "Fitxa 16 · Els colors"}, {"va": "granat / granada", "es": "granate", "cat": "Fitxa 16 · Els colors"}, {"va": "blau cel", "es": "azul celeste", "cat": "Fitxa 16 · Els colors"}, {"va": "blau marí", "es": "azul marino", "cat": "Fitxa 16 · Els colors"}, {"va": "beix", "es": "beige", "cat": "Fitxa 16 · Els colors"}, {"va": "daurat / daurada", "es": "dorado / dorada", "cat": "Fitxa 16 · Els colors"}, {"va": "platejat / platejada", "es": "plateado / plateada", "cat": "Fitxa 16 · Els colors"}, {"va": "turquesa", "es": "turquesa", "cat": "Fitxa 16 · Els colors"}, {"va": "fúcsia", "es": "fucsia", "cat": "Fitxa 16 · Els colors"}, {"va": "u / un / una", "es": "uno / una", "cat": "Fitxa 17 · Els números"}, {"va": "dos / dues", "es": "dos", "cat": "Fitxa 17 · Els números"}, {"va": "tres", "es": "tres", "cat": "Fitxa 17 · Els números"}, {"va": "quatre", "es": "cuatro", "cat": "Fitxa 17 · Els números"}, {"va": "cinc", "es": "cinco", "cat": "Fitxa 17 · Els números"}, {"va": "sis", "es": "seis", "cat": "Fitxa 17 · Els números"}, {"va": "set", "es": "siete", "cat": "Fitxa 17 · Els números"}, {"va": "huit", "es": "ocho", "cat": "Fitxa 17 · Els números"}, {"va": "nou", "es": "nueve", "cat": "Fitxa 17 · Els números"}, {"va": "deu", "es": "diez", "cat": "Fitxa 17 · Els números"}, {"va": "onze", "es": "once", "cat": "Fitxa 17 · Els números"}, {"va": "dotze", "es": "doce", "cat": "Fitxa 17 · Els números"}, {"va": "quinze", "es": "quince", "cat": "Fitxa 17 · Els números"}, {"va": "dèsset", "es": "diecisiete", "cat": "Fitxa 17 · Els números"}, {"va": "díhuit", "es": "dieciocho", "cat": "Fitxa 17 · Els números"}, {"va": "dènou", "es": "diecinueve", "cat": "Fitxa 17 · Els números"}, {"va": "vint", "es": "veinte", "cat": "Fitxa 17 · Els números"}, {"va": "cinquanta", "es": "cincuenta", "cat": "Fitxa 17 · Els números"}, {"va": "huitanta", "es": "ochenta", "cat": "Fitxa 17 · Els números"}, {"va": "cent / mil", "es": "cien / mil", "cat": "Fitxa 17 · Els números"}, {"va": "Quin comboi!", "es": "¡Qué ilusión / planazo!", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "A espai!", "es": "¡Despacio / cuidado!", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "De categoria!", "es": "¡De maravilla / genial!", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Fer un mos", "es": "Tomar un bocado", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Fer comboi", "es": "Hacer compañía", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Anar de bòlit", "es": "Ir muy atareado", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "No res", "es": "De nada / no hay de qué", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Tindre trellat", "es": "Tener sentido común", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "A poc a poc", "es": "Poco a poco", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Quina basca!", "es": "¡Qué bochorno / calor!", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Fer-la petar", "es": "Charlar un rato", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "A tota virolla", "es": "A toda velocidad", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Estar fet pols", "es": "Estar agotado", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Quin fred que pela!", "es": "¡Qué frío que pela!", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Com un rellotge", "es": "Puntual / como un reloj", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "A la fresca", "es": "Al fresco (en la calle)", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Fer un pensament", "es": "Decidirse a hacer algo", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "No n'hi ha per a tant!", "es": "¡No es para tanto!", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "Vinga, va!", "es": "¡Venga, vamos!", "cat": "Fitxa 18 · Expressions típiques valencianes"}, {"va": "A més a més", "es": "Además", "cat": "Fitxa 18 · Expressions típiques valencianes"}];
+  const STAGES = [{"id": "f1", "title": "Fitxa 1 · Membres de la família", "desc": "20 paraules bàsiques sobre la família", "indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}, {"id": "f2", "title": "Fitxa 2 · Fruites", "desc": "20 paraules bàsiques de fruites", "indices": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]}, {"id": "f3", "title": "Fitxa 3 · Verdures i hortalisses", "desc": "20 paraules bàsiques de verdures i hortalisses", "indices": [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]}, {"id": "f4", "title": "Fitxa 4 · Objectes i mobiliari escolar", "desc": "20 paraules bàsiques de l'escola", "indices": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]}, {"id": "f5", "title": "Fitxa 5 · Objectes i mobiliari de la llar", "desc": "20 paraules bàsiques de la casa", "indices": [80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]}, {"id": "f6", "title": "Fitxa 6 · Dispositius electrònics", "desc": "20 paraules bàsiques de tecnologia", "indices": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119]}, {"id": "f7", "title": "Fitxa 7 · Animals", "desc": "20 paraules bàsiques d'animals", "indices": [120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139]}, {"id": "f8", "title": "Fitxa 8 · Roba i complements", "desc": "20 paraules bàsiques de roba", "indices": [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159]}, {"id": "f9", "title": "Fitxa 9 · Mesos i estacions", "desc": "20 paraules bàsiques del calendari", "indices": [160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179]}, {"id": "f10", "title": "Fitxa 10 · L'oratge i el temps atmosfèric", "desc": "20 paraules bàsiques sobre el temps", "indices": [180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199]}, {"id": "f11", "title": "Fitxa 11 · La muntanya", "desc": "20 paraules bàsiques de la muntanya", "indices": [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219]}, {"id": "f12", "title": "Fitxa 12 · La platja", "desc": "20 paraules bàsiques de la platja", "indices": [220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239]}, {"id": "f13", "title": "Fitxa 13 · Esports i materials esportius", "desc": "20 paraules bàsiques d'esports", "indices": [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259]}, {"id": "f14", "title": "Fitxa 14 · Paraules de «supervivència»", "desc": "20 paraules i expressions bàsiques", "indices": [260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279]}, {"id": "f15", "title": "Fitxa 15 · Paraules per a descriure", "desc": "20 adjectius bàsics", "indices": [280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299]}, {"id": "f16", "title": "Fitxa 16 · Els colors", "desc": "20 paraules bàsiques de colors", "indices": [300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319]}, {"id": "f17", "title": "Fitxa 17 · Els números", "desc": "20 números cardinals bàsics", "indices": [320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339]}, {"id": "f18", "title": "Fitxa 18 · Expressions típiques valencianes", "desc": "20 expressions bàsiques", "indices": [340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359]}];
+
+  const SPECIAL_CHARS = ["à", "è", "é", "í", "ò", "ó", "ú", "ï", "ç", "l·l", "'"];
+  const STORAGE_KEY = "valencia_18_fitxes_v1";
+  const SESSION_SECONDS = 600;
+
+  let memoryFallback = null;
+  let state = {
+    xp: 0,
+    streak: 0,
+    mastered: {},
+    remainingSeconds: SESSION_SECONDS
+  };
+
+  let currentStageId = null;
+  let queue = [];
+  let currentWordIdx = null;
+  let hintLevel = 0;
+  let waitingNext = false;
+  let correctionModalOpen = false;
+  let modalOpenedAt = 0;
+  let timerInterval = null;
+  let timerPaused = false;
+
+  function loadState() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === "object") {
+          state.xp = Number(saved.xp) || 0;
+          state.streak = Number(saved.streak) || 0;
+          state.mastered = saved.mastered || {};
+          state.remainingSeconds = typeof saved.remainingSeconds === "number" ? saved.remainingSeconds : SESSION_SECONDS;
+        }
+      } else if (memoryFallback) {
+        state = memoryFallback;
+      }
+    } catch (e) {
+      if (memoryFallback) state = memoryFallback;
+    }
+
+    STAGES.forEach(s => {
+      if (!Array.isArray(state.mastered[s.id])) state.mastered[s.id] = [];
+    });
+  }
+
+  function saveState() {
+    memoryFallback = JSON.parse(JSON.stringify(state));
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    } catch (e) {}
+  }
+
+  function isStageComplete(stageIdx) {
+    const st = STAGES[stageIdx];
+    const done = state.mastered[st.id] || [];
+    return done.length >= st.indices.length;
+  }
+
+  function isStageUnlocked(stageIdx) {
+    if (stageIdx === 0) return true;
+    for (let i = 0; i < stageIdx; i++) {
+      if (!isStageComplete(i)) return false;
+    }
+    return true;
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function updateHUD() {
+    document.getElementById("hud-xp").textContent = state.xp;
+    document.getElementById("hud-streak").textContent = state.streak;
+    document.getElementById("hud-timer").textContent = formatTime(state.remainingSeconds);
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      if (timerPaused) return;
+      if (state.remainingSeconds > 0) {
+        state.remainingSeconds--;
+        updateHUD();
+        if (state.remainingSeconds % 5 === 0) saveState();
+        if (state.remainingSeconds === 0) {
+          timerPaused = true;
+          saveState();
+          showModal(
+            "⏰",
+            "¡Sesión de 10 minutos completada!",
+            "¡Gran trabajo hoy! Llevas " + state.xp + " XP acumulados.",
+            "Reiniciar tiempo (10:00)",
+            () => {
+              state.remainingSeconds = SESSION_SECONDS;
+              timerPaused = false;
+              saveState();
+              updateHUD();
+              closeModal();
+            },
+            "Ver mapa",
+            () => {
+              closeModal();
+              showMap();
+            }
+          );
+        }
+      }
+    }, 1000);
+  }
+
+  function buildCharBar(containerId, inputId) {
+    const bar = document.getElementById(containerId);
+    bar.innerHTML = "";
+    SPECIAL_CHARS.forEach(ch => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "char-btn";
+      btn.textContent = ch;
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const input = document.getElementById(inputId);
+        if (!input || input.disabled) return;
+        const start = typeof input.selectionStart === "number" ? input.selectionStart : input.value.length;
+        const end = typeof input.selectionEnd === "number" ? input.selectionEnd : input.value.length;
+        input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+        const pos = start + ch.length;
+        try {
+          input.focus();
+          input.setSelectionRange(pos, pos);
+        } catch (err) {}
+      });
+      bar.appendChild(btn);
+    });
+  }
+
+  function resetStageProgress(stageId) {
+    const st = STAGES.find(s => s.id === stageId);
+    if (!st) return;
+    if (!confirm('¿Reiniciar el progreso de "' + st.title + '" a 0%?')) return;
+    state.mastered[stageId] = [];
+    saveState();
+    if (currentStageId === stageId && !document.getElementById("view-play").classList.contains("hidden")) {
+      startStage(stageId);
+    } else {
+      renderMap();
+    }
+  }
+
+  function renderMap() {
+    const grid = document.getElementById("stages-grid");
+    grid.innerHTML = "";
+    let completedCount = 0;
+
+    STAGES.forEach((st, idx) => {
+      const unlocked = isStageUnlocked(idx);
+      const complete = isStageComplete(idx);
+      if (complete) completedCount++;
+
+      const doneCount = (state.mastered[st.id] || []).length;
+      const totalCount = st.indices.length;
+      const pct = Math.round((doneCount / totalCount) * 100);
+
+      const card = document.createElement("div");
+      card.className = "stage-card " + (complete ? "completed" : unlocked ? "unlocked" : "locked");
+
+      const badgeClass = unlocked ? "stage-badge" : "stage-badge locked-badge";
+      const badgeText = unlocked ? "Fitxa " + (idx + 1) : "🔒 Bloquejada";
+      const prevTitle = idx > 0 ? STAGES[idx - 1].title : "";
+
+      card.innerHTML =
+        '<div>' +
+          '<div class="stage-top">' +
+            '<span class="' + badgeClass + '">' + badgeText + '</span>' +
+            '<span style="font-size: 1.15rem;">' + (complete ? "🏆" : unlocked ? "🍊" : "🔒") + '</span>' +
+          '</div>' +
+          '<div class="stage-title">' + st.title + '</div>' +
+          '<p class="stage-desc">' + (unlocked ? st.desc : 'Completa al 100% "' + prevTitle + '" per a desbloquejar.') + '</p>' +
+        '</div>' +
+        '<div>' +
+          '<div class="progress-label">' +
+            '<span>Progreso</span>' +
+            '<span>' + doneCount + ' / ' + totalCount + ' (' + pct + '%)</span>' +
+          '</div>' +
+          '<div class="progress-bar">' +
+            '<div class="progress-fill" style="width: ' + pct + '%;"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="stage-actions">' +
+          '<button class="btn btn-primary" type="button" ' + (unlocked ? "" : "disabled") + ' data-play="' + st.id + '">' +
+            (complete ? "Practicar de nuevo" : doneCount > 0 ? "Continuar" : "Empezar") +
+          '</button>' +
+          '<button class="btn btn-ghost" type="button" ' + (doneCount > 0 ? "" : "disabled") + ' data-reset="' + st.id + '" title="Reiniciar progreso de este nivel">🔄</button>' +
+        '</div>';
+
+      grid.appendChild(card);
+    });
+
+    document.getElementById("total-completed").textContent = completedCount;
+
+    grid.querySelectorAll("[data-play]").forEach(btn => {
+      btn.addEventListener("click", () => startStage(btn.getAttribute("data-play")));
+    });
+
+    grid.querySelectorAll("[data-reset]").forEach(btn => {
+      btn.addEventListener("click", () => resetStageProgress(btn.getAttribute("data-reset")));
+    });
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function showMap() {
+    if (correctionModalOpen) return;
+    currentStageId = null;
+    document.getElementById("view-play").classList.add("hidden");
+    document.getElementById("view-map").classList.remove("hidden");
+    renderMap();
+  }
+
+  function startStage(stageId) {
+    const idx = STAGES.findIndex(s => s.id === stageId);
+    if (idx === -1 || !isStageUnlocked(idx)) return;
+
+    const st = STAGES[idx];
+    currentStageId = stageId;
+
+    const alreadyMastered = new Set(state.mastered[stageId] || []);
+    let pending = st.indices.filter(i => !alreadyMastered.has(i));
+    if (pending.length === 0) {
+      pending = st.indices.slice();
+    }
+
+    queue = shuffle(pending);
+    document.getElementById("play-stage-title").textContent = st.title;
+    document.getElementById("view-map").classList.add("hidden");
+    document.getElementById("view-play").classList.remove("hidden");
+
+    nextWord();
+  }
+
+  function updateStageProgressUI() {
+    const st = STAGES.find(s => s.id === currentStageId);
+    if (!st) return;
+    const total = st.indices.length;
+    const masteredCount = (state.mastered[st.id] || []).length;
+    const pct = Math.round((masteredCount / total) * 100);
+    document.getElementById("stage-progress-text").textContent = masteredCount + " / " + total;
+    document.getElementById("stage-progress-bar").style.width = pct + "%";
+  }
+
+  function nextWord() {
+    updateStageProgressUI();
+    const st = STAGES.find(s => s.id === currentStageId);
+
+    if (queue.length === 0) {
+      saveState();
+      const stageIdx = STAGES.findIndex(s => s.id === currentStageId);
+      const hasNext = stageIdx + 1 < STAGES.length;
+      showModal(
+        "🎉",
+        "¡" + st.title + " completada al 100%!",
+        hasNext
+          ? '¡Has desbloqueado "' + STAGES[stageIdx + 1].title + '"! Llevas ' + state.xp + " XP."
+          : "¡Increíble! Has completado las 18 fichas de valenciano al 100%.",
+        hasNext ? "Ir a la siguiente ficha →" : "Volver al mapa",
+        () => {
+          closeModal();
+          if (hasNext) startStage(STAGES[stageIdx + 1].id);
+          else showMap();
+        },
+        "Ver mapa",
+        () => {
+          closeModal();
+          showMap();
+        }
+      );
+      return;
+    }
+
+    currentWordIdx = queue[0];
+    const item = VOCAB[currentWordIdx];
+    hintLevel = 0;
+    waitingNext = false;
+
+    document.getElementById("word-category").textContent = item.cat;
+    document.getElementById("spanish-prompt").textContent = item.es;
+    document.getElementById("hint-display").textContent = "";
+
+    const input = document.getElementById("answer-input");
+    input.value = "";
+    input.className = "pencil-input";
+    input.disabled = false;
+
+    const fb = document.getElementById("feedback-banner");
+    fb.className = "feedback-banner";
+    fb.textContent = "";
+
+    document.getElementById("btn-submit").textContent = "Comprobar ✓";
+    setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+  }
+
+  function normalizeText(str) {
+    return String(str || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[’‘`´]/g, "'")
+      .replace(/l\.l/g, "l·l")
+      .replace(/[¡!¿?.,…]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getAcceptedAnswers(rawTarget) {
+    const accepted = new Set();
+    const fullNorm = normalizeText(rawTarget);
+    if (fullNorm) accepted.add(fullNorm);
+
+    if (rawTarget.includes("/")) {
+      const parts = rawTarget.split("/").map(p => p.trim()).filter(Boolean);
+      const firstPart = parts[0] || "";
+      const firstArtMatch = firstPart.match(/^(el |la |els |les |l')/i);
+      const prefix = firstArtMatch ? firstArtMatch[0] : "";
+
+      parts.forEach((p, i) => {
+        const normP = normalizeText(p);
+        if (normP) accepted.add(normP);
+        if (i > 0 && prefix && !/^(el |la |els |les |l')/i.test(p)) {
+          accepted.add(normalizeText(prefix + p));
+        }
+      });
+
+      if (normalizeText(rawTarget) === "quant val / costa") {
+        accepted.add("quant val");
+        accepted.add("quant costa");
+      }
+    }
+
+    return accepted;
+  }
+
+  function isAnswerCorrect(userRaw, targetRaw) {
+    const normUser = normalizeText(userRaw);
+    if (!normUser) return false;
+    const accepted = getAcceptedAnswers(targetRaw);
+    return accepted.has(normUser);
+  }
+
+  function revealHint() {
+    if (waitingNext || correctionModalOpen || currentWordIdx === null) return;
+    const target = VOCAB[currentWordIdx].va;
+    hintLevel++;
+    state.xp = Math.max(0, state.xp - 5);
+    updateHUD();
+    saveState();
+
+    const revealed = target.split("").map((ch, i) => {
+      if (ch === " " || ch === "/" || ch === "-" || ch === "'") return ch;
+      if (i < hintLevel) return ch;
+      return "_";
+    }).join("");
+
+    document.getElementById("hint-display").textContent = revealed;
+    try { document.getElementById("answer-input").focus(); } catch (e) {}
+  }
+
+  function openErrorModal(userRaw, item) {
+    correctionModalOpen = true;
+    modalOpenedAt = Date.now();
+
+    document.getElementById("error-user-typed").textContent = userRaw.trim();
+    document.getElementById("error-correct-word").textContent = item.va;
+
+    const cInput = document.getElementById("correction-input");
+    cInput.value = "";
+    cInput.className = "correction-input";
+    cInput.disabled = false;
+
+    const cMsg = document.getElementById("correction-msg");
+    cMsg.className = "correction-msg";
+    cMsg.textContent = "";
+
+    const btn = document.getElementById("btn-check-correction");
+    btn.disabled = false;
+    btn.textContent = "Comprobar corrección ✓";
+
+    document.getElementById("error-modal-backdrop").classList.remove("hidden");
+
+    setTimeout(() => {
+      try { cInput.focus(); } catch (e) {}
+    }, 80);
+  }
+
+  function handleCheckCorrection() {
+    if (!correctionModalOpen || currentWordIdx === null) return;
+    if (Date.now() - modalOpenedAt < 250) return;
+
+    const item = VOCAB[currentWordIdx];
+    const cInput = document.getElementById("correction-input");
+    const cMsg = document.getElementById("correction-msg");
+    const val = cInput.value;
+
+    if (!val.trim()) {
+      cMsg.className = "correction-msg";
+      cMsg.textContent = "Escribe la palabra correcta para poder seguir.";
+      try { cInput.focus(); } catch (e) {}
+      return;
+    }
+
+    if (isAnswerCorrect(val, item.va)) {
+      cInput.className = "correction-input ok";
+      cInput.disabled = true;
+      cMsg.className = "correction-msg ok";
+      cMsg.textContent = "✅ ¡Bien escrita! La volveremos a repasar en un momento.";
+      document.getElementById("btn-check-correction").disabled = true;
+
+      setTimeout(() => {
+        document.getElementById("error-modal-backdrop").classList.add("hidden");
+        correctionModalOpen = false;
+        nextWord();
+      }, 700);
+    } else {
+      cInput.className = "correction-input";
+      cMsg.className = "correction-msg";
+      cMsg.textContent = "Todavía no coincide. Fíjate bien en los acentos y letras y vuelve a escribirla.";
+      try {
+        cInput.focus();
+        cInput.select();
+      } catch (e) {}
+    }
+  }
+
+  function handleCheckOrNext() {
+    if (correctionModalOpen) return;
+
+    if (waitingNext) {
+      nextWord();
+      return;
+    }
+
+    const input = document.getElementById("answer-input");
+    const userRaw = input.value;
+    if (!userRaw.trim()) {
+      try { input.focus(); } catch (e) {}
+      return;
+    }
+
+    const item = VOCAB[currentWordIdx];
+    const ok = isAnswerCorrect(userRaw, item.va);
+    const fb = document.getElementById("feedback-banner");
+    const submitBtn = document.getElementById("btn-submit");
+
+    input.disabled = true;
+    queue.shift();
+
+    if (ok) {
+      waitingNext = true;
+      state.streak++;
+      const bonus = Math.min(state.streak * 2, 20);
+      const earned = 10 + bonus;
+      state.xp += earned;
+
+      if (!state.mastered[currentStageId].includes(currentWordIdx)) {
+        state.mastered[currentStageId].push(currentWordIdx);
+      }
+
+      input.classList.add("correct");
+      fb.className = "feedback-banner ok";
+      fb.textContent = '¡Correcto! "' + item.va + '" (+' + earned + ' XP · Racha ' + state.streak + ' 🔥)';
+      submitBtn.textContent = "Siguiente palabra →";
+
+      updateHUD();
+      updateStageProgressUI();
+      saveState();
+    } else {
+      state.streak = 0;
+      const insertPos = Math.min(queue.length, 2);
+      queue.splice(insertPos, 0, currentWordIdx);
+
+      input.classList.add("wrong");
+      updateHUD();
+      updateStageProgressUI();
+      saveState();
+
+      openErrorModal(userRaw, item);
+    }
+  }
+
+  function showModal(emoji, title, body, primaryLabel, onPrimary, secondaryLabel, onSecondary) {
+    document.getElementById("modal-emoji").textContent = emoji;
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").textContent = body;
+
+    const pBtn = document.getElementById("modal-primary-btn");
+    pBtn.textContent = primaryLabel;
+    pBtn.onclick = onPrimary;
+
+    const sBtn = document.getElementById("modal-secondary-btn");
+    if (secondaryLabel && onSecondary) {
+      sBtn.textContent = secondaryLabel;
+      sBtn.classList.remove("hidden");
+      sBtn.onclick = onSecondary;
+    } else {
+      sBtn.classList.add("hidden");
+    }
+
+    document.getElementById("modal-backdrop").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal-backdrop").classList.add("hidden");
+  }
+
+  document.getElementById("btn-back-map").addEventListener("click", showMap);
+  document.getElementById("btn-reset-current-stage").addEventListener("click", () => {
+    if (currentStageId) resetStageProgress(currentStageId);
+  });
+
+  document.getElementById("btn-reset-timer").addEventListener("click", () => {
+    state.remainingSeconds = SESSION_SECONDS;
+    timerPaused = false;
+    saveState();
+    updateHUD();
+  });
+
+  document.getElementById("btn-hint").addEventListener("click", revealHint);
+  document.getElementById("btn-submit").addEventListener("click", handleCheckOrNext);
+  document.getElementById("btn-check-correction").addEventListener("click", handleCheckCorrection);
+
+  document.getElementById("answer-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      e.stopPropagation();
+      handleCheckOrNext();
+    }
+  });
+
+  document.getElementById("correction-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      e.stopPropagation();
+      handleCheckCorrection();
+    }
+  });
+
+  buildCharBar("main-char-bar", "answer-input");
+  buildCharBar("modal-char-bar", "correction-input");
+  loadState();
+  updateHUD();
+  renderMap();
+  startTimer();
+})();
+</script>
+</body>
+</html>

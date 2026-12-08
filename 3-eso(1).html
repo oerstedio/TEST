@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>3º ESO · Menú de Aplicaciones</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #f59e0b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span.subtitle {
+      font-size: 0.84rem;
+      opacity: 0.9;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+      flex: 1;
+    }
+
+    .intro-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .intro-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+    }
+
+    .intro-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 2px solid transparent;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 2px solid #bfdbfe;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
+    }
+
+    .app-card.coming-soon {
+      border-style: dashed;
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .card-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .card-title {
+      margin: 10px 0 6px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meta-tag {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .btn-open {
+      width: 100%;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-open:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-disabled {
+      width: 100%;
+      background: #e2e8f0;
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-icon">🧭</span>
+    <div>
+      <h1>3º ESO · Aplicaciones de Estudio</h1>
+      <span class="subtitle">Herramientas y recursos interactivos</span>
+    </div>
+  </div>
+  <div class="hud">
+    <a class="pill-btn" href="index.html">← Cambiar curso</a>
+    <div class="pill">📱 <span id="hud-count">0</span> aplicaciones</div>
+  </div>
+</header>
+
+<main>
+  <section class="intro-card">
+    <div>
+      <h2>Menú de aplicaciones de 3º ESO</h2>
+      <p>Selecciona una aplicación para empezar a trabajar o repasar.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+  </section>
+
+  <section class="apps-grid" id="apps-grid"></section>
+</main>
+
+<footer>
+  Consejo para iPad: pulsa <strong>Compartir → Añadir a pantalla de inicio</strong> para abrirlo como una app.
+</footer>
+
+<script>
+(function() {
+  /* =========================================================================
+     LISTA DE APLICACIONES DE 3º ESO
+     Para añadir una nueva aplicación de 3º ESO en el futuro:
+     1. Sube el nuevo archivo .html a la misma carpeta del repositorio.
+     2. Añade un nuevo bloque { ... } en esta lista APPS (con comingSoon: false).
+     ========================================================================= */
+  const APPS = [
+    {
+      id: "eso-proxima-app",
+      subject: "General",
+      emoji: "🚀",
+      title: "Próxima aplicación de 3º ESO",
+      desc: "Espacio preparado para la primera aplicación interactiva de 3º de la ESO. En cuanto la creemos, aparecerá activa aquí.",
+      tags: ["3º ESO", "Preparado para publicar"],
+      file: "#",
+      comingSoon: true
+    }
+  ];
+
+  let activeFilter = "Todas";
+
+  function renderFilters() {
+    const container = document.getElementById("filters");
+    const subjects = ["Todas", ...Array.from(new Set(APPS.map(a => a.subject)))];
+    container.innerHTML = "";
+
+    subjects.forEach((subj) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn" + (activeFilter === subj ? " active" : "");
+      btn.textContent = subj;
+      btn.addEventListener("click", () => {
+        activeFilter = subj;
+        renderFilters();
+        renderGrid();
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById("apps-grid");
+    grid.innerHTML = "";
+
+    const activeApps = APPS.filter(a => !a.comingSoon);
+    document.getElementById("hud-count").textContent = activeApps.length;
+
+    const visibleApps = activeFilter === "Todas"
+      ? APPS
+      : APPS.filter(a => a.subject === activeFilter);
+
+    visibleApps.forEach((app) => {
+      const card = document.createElement("article");
+      card.className = "app-card" + (app.comingSoon ? " coming-soon" : "");
+
+      const tagsHtml = (app.tags || [])
+        .map(tag => '<span class="meta-tag">' + tag + '</span>')
+        .join("");
+
+      const actionHtml = app.comingSoon
+        ? '<div class="btn-disabled">Pendiente de añadir aplicación</div>'
+        : '<a class="btn-open" href="' + app.file + '">Abrir aplicación →</a>';
+
+      card.innerHTML =
+        '<div>' +
+          '<div class="card-top">' +
+            '<span class="badge">' + app.subject + '</span>' +
+            '<span class="card-emoji">' + app.emoji + '</span>' +
+          '</div>' +
+          '<h3 class="card-title">' + app.title + '</h3>' +
+          '<p class="card-desc">' + app.desc + '</p>' +
+          '<div class="meta-tags">' + tagsHtml + '</div>' +
+        '</div>' +
+        '<div>' + actionHtml + '</div>';
+
+      grid.appendChild(card);
+    });
+  }
+
+  renderFilters();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
